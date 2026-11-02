@@ -4,18 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light" />
-  <meta name="description" content="Clarify is Jiaxuan Gong's human-centered AI research prototype for everyday communication: private intention-setting, optional LLM wording suggestions, editable drafts, and deliberate sharing. See the interface, implementation, and research boundaries." />
-  <title>Clarify — Human-Centered AI for Everyday Communication | Jiaxuan Gong</title>
+  <meta name="description" content="Clarify: an Electron/React communication prototype by Jiaxuan Gong. Explore the interaction video, DeepSeek API integration, editable wording suggestions and private drafts." />
+  <title>Clarify | AI Wording Support for Everyday Conversations | Jiaxuan Gong</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://gongjiaxuan.github.io/projects/clarify.html" />
   <link rel="preload" href="../fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   <link rel="stylesheet" href="../academic.css" />
   <link rel="stylesheet" href="clarify.css" />
   <script defer src="../app.js"></script>
+  <script defer src="clarify.js"></script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Jiaxuan Gong" />
-  <meta property="og:title" content="Clarify — Human-Centered AI for Everyday Communication" />
-  <meta property="og:description" content="A working research prototype for clarifying everyday messages while keeping intention, editing and sending under the person's control. Participant evaluation is pending." />
+  <meta property="og:title" content="Clarify | AI Wording Support for Everyday Conversations" />
+  <meta property="og:description" content="State a communication goal, explore AI wording suggestions, and edit a message before sharing. Watch the working Clarify prototype." />
   <meta property="og:url" content="https://gongjiaxuan.github.io/projects/clarify.html" />
   <meta property="og:image" content="https://gongjiaxuan.github.io/images/clarify/desktop.png" />
   <meta property="og:image:alt" content="A real screenshot of the Clarify desktop prototype with a conversation and private wording assistant" />
@@ -44,228 +45,137 @@
 
       <header class="cl-hero">
         <div class="cl-hero-copy">
-          <p class="cl-eyebrow">Human–AI interaction <span aria-hidden="true">·</span> Communication accessibility <span aria-hidden="true">·</span> 2026–ongoing</p>
+          <p class="cl-eyebrow">Human–AI interaction · 2026</p>
           <h1>Clarify</h1>
-          <p class="cl-deck">Helping people find the words—without taking the words away.</p>
-          <p class="cl-intro">A working desktop research prototype for moments when someone knows what they need to ask but finds the conversation difficult to navigate. Clarify separates the person's intention from AI-generated suggestions, private editing, and the final decision to share a message.</p>
+          <p class="cl-deck">AI wording support for everyday conversations.</p>
+          <p class="cl-intro">State what you want to express, explore AI suggestions, and edit the message before sharing.</p>
           <div class="cl-actions">
-            <a class="cl-btn" href="#mechanism">Explore the interaction <span aria-hidden="true">↓</span></a>
-            <a class="cl-btn cl-btn-secondary" href="https://github.com/gongjiaxuan/gongjiaxuan.github.io/releases/tag/clarify-v1.0.0">Windows release <span aria-hidden="true">↗</span></a>
+            <a class="cl-btn" href="#demo">Watch the walkthrough <span aria-hidden="true">↓</span></a>
+            <a class="cl-btn cl-btn-secondary" href="https://github.com/gongjiaxuan/gongjiaxuan.github.io/releases/tag/clarify-v1.0.0">Windows build <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="cl-status"><strong>Early research prototype.</strong> Explores possible support for everyday communication, including questions relevant to autistic adults. No evaluation with the intended participants has yet been conducted.</p>
         </div>
-        <aside class="cl-brief" aria-label="Project at a glance">
-          <p class="cl-brief-heading">Project at a glance</p>
-          <dl>
-            <div><dt>Core question</dt><dd>How can AI support clarification without speaking for someone?</dd></div>
-            <div><dt>My role</dt><dd>Interaction design, interface development, AI and state integration</dd></div>
-            <div><dt>Built with</dt><dd>Electron · React · TypeScript · LLM API</dd></div>
-            <div><dt>Current evidence</dt><dd>Functional prototype and engineering tests; user evaluation pending</dd></div>
-          </dl>
-        </aside>
+        <dl class="cl-brief" aria-label="Project at a glance">
+          <div><dt>My role</dt><dd>Research framing, interaction design and prototype development</dd></div>
+          <div><dt>Built with</dt><dd>Electron · React · TypeScript<br> DeepSeek API · Local Whisper</dd></div>
+          <div><dt>Format</dt><dd>Desktop research prototype</dd></div>
+        </dl>
       </header>
 
-      <figure class="cl-hero-visual">
-        <a href="../images/clarify/desktop.png" data-zoom data-caption="Working Clarify interface using fictional conversation data. The message and the private Find the words panel are visible; this is not a participant session.">
-          <img src="../images/clarify/desktop.png" width="1344" height="861" decoding="async" fetchpriority="high" alt="Real Clarify desktop screenshot: a fictional message saying Maybe a bit later on the left, and the private Find the words panel on the right with an intention and editable wording options." />
-        </a>
-        <figcaption>Working prototype, captured with fictional example data. Select to enlarge.</figcaption>
-      </figure>
+      <section class="cl-demo" id="demo" aria-labelledby="demo-title">
+        <div class="cl-demo-heading">
+          <h2 id="demo-title">See the interaction</h2>
+          <p>73-second walkthrough</p>
+        </div>
+        <figure class="cl-video-figure">
+          <video id="clarify-video" controls playsinline preload="metadata" width="1440" height="900"
+            poster="../images/clarify/walkthrough-poster.jpg" aria-label="Clarify interaction walkthrough" aria-describedby="demo-caption">
+            <source src="../videos/clarify-walkthrough.mp4" type="video/mp4" />
+            <track kind="captions" src="../videos/clarify-walkthrough.en.vtt" srclang="en" label="English descriptions" default />
+            <p><a href="../videos/clarify-walkthrough.mp4">Open the walkthrough video</a> or read the walkthrough below.</p>
+          </video>
+          <figcaption id="demo-caption">Recorded in the working prototype with an example conversation and an AI-simulated partner.</figcaption>
+        </figure>
+        <div class="cl-chapters" role="group" aria-label="Jump to a video chapter">
+          <button type="button" data-time="0" aria-pressed="false"><span>0:00</span>Context &amp; preferences</button>
+          <button type="button" data-time="16" aria-pressed="false"><span>0:16</span>State a goal</button>
+          <button type="button" data-time="35" aria-pressed="false"><span>0:35</span>Review suggestions</button>
+          <button type="button" data-time="46" aria-pressed="false"><span>0:46</span>Edit &amp; send</button>
+        </div>
+        <p class="sr-only" id="video-status" role="status" aria-live="polite"></p>
+        <details class="cl-details">
+          <summary>Read the walkthrough</summary>
+          <div class="cl-transcript">
+            <p>A reply, “Maybe a bit later,” leaves the meeting time open. The writer opens their communication preferences, then selects the reply for help with wording.</p>
+            <p>In “Find the words,” they choose the conversation context and state a goal: agree on a specific time and a quiet meeting place. The model returns wording options.</p>
+            <p>Choosing “Use this” fills the private draft. The writer revises the sentence, proposes 4 pm and sends it. The simulated partner replies, and the writer continues the conversation by asking for an exact address.</p>
+          </div>
+        </details>
+      </section>
 
       <nav class="cl-contents" aria-label="On this page">
-        <a href="#problem">01 Problem</a>
-        <a href="#mechanism">02 Interaction</a>
-        <a href="#implementation">03 Implementation</a>
-        <a href="#demo">04 Demonstration</a>
-        <a href="#boundaries">05 Evidence &amp; limits</a>
-        <a href="#contribution">06 My contribution</a>
+        <a href="#problem">Purpose</a>
+        <a href="#mechanism">Interaction</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#contribution">My contribution</a>
       </nav>
 
-      <!-- 01: Problem and design judgment -->
-      <section class="cl-section" id="problem" aria-labelledby="problem-title">
+      <section class="cl-section cl-purpose" id="problem" aria-labelledby="problem-title">
         <div class="cl-section-heading">
-          <p class="cl-kicker">01 / Problem &amp; design judgment</p>
-          <h2 id="problem-title">Sometimes the hard part is not understanding the words. It is knowing how to ask what they mean.</h2>
+          <h2 id="problem-title">Help with the next thing to say.</h2>
         </div>
         <div class="cl-problem-layout">
           <div class="cl-copy">
-            <p>“Maybe a bit later” is a normal reply. It can also leave someone unable to plan when to leave. They may know that they need a specific time but be unsure how to ask without sounding abrupt or getting drawn into another ambiguous exchange.</p>
-            <p>Clarify emerged from my research interest in generative AI and accessible communication. I wanted to explore how an interface might support people who seek help putting a question into words—including autistic adults—without presuming that AI can infer their intentions.</p>
-            <p>The design judgment was to <strong>begin with the person's stated purpose</strong>, not with a model rewriting the conversation automatically. This remains a research hypothesis, not a need or outcome established through participant study.</p>
+            <p>A vague reply can leave a practical question unresolved. Someone may know they need a specific time, a quieter place or a clearer next step, while finding it difficult to phrase the request.</p>
+            <p>Clarify grew from my interest in accessible communication, including everyday experiences of autistic adults. The interaction begins with the person's own purpose. AI provides possible wording; the person chooses how to express it.</p>
           </div>
-          <aside class="cl-scenario" aria-label="Fictional demonstration scenario">
-            <p class="cl-scenario-label">Fictional everyday scenario</p>
-            <div class="cl-message"><span>Me</span><p>What time shall we meet tomorrow? I need to plan when to leave.</p></div>
+          <aside class="cl-scenario" aria-label="Example conversation">
             <div class="cl-message"><span>Lin</span><p>Maybe a bit later.</p></div>
-            <div class="cl-scenario-intent"><span>What I need to express</span><p>I want to confirm the time so I can plan when to leave.</p></div>
+            <div class="cl-scenario-intent"><span>What I want to express</span><p>I want to agree on a specific time and meet somewhere quiet.</p></div>
           </aside>
         </div>
-        <div class="cl-principles" aria-label="Three design decisions">
-          <article><span class="cl-number">01</span><h3>Intent stays with the person</h3><p>They define the question or purpose; AI cannot know what they meant without asking.</p></article>
-          <article><span class="cl-number">02</span><h3>Assistance remains optional</h3><p>People can type directly or use fixed phrases without generating new text.</p></article>
-          <article><span class="cl-number">03</span><h3>Sending is its own action</h3><p>A suggested sentence first enters an editable private draft, not the partner's view.</p></article>
-        </div>
       </section>
 
-      <!-- 02: Interaction mechanism -->
       <section class="cl-section" id="mechanism" aria-labelledby="mechanism-title">
         <div class="cl-section-heading">
-          <p class="cl-kicker">02 / Interaction mechanism</p>
-          <h2 id="mechanism-title">From uncertainty to a deliberate message.</h2>
-          <p class="cl-section-lede">The workflow separates five moments that a conventional text-rewriting button might collapse into one.</p>
+          <h2 id="mechanism-title">From intention to a message.</h2>
+          <p class="cl-section-lede">A small writing space sits beside the conversation, keeping the original exchange in view.</p>
         </div>
-        <ol class="cl-flow">
-          <li><span class="cl-flow-number">1</span><div><h3>Notice what needs clarifying</h3><p>Select <strong>Clarify this</strong> beneath an ambiguous message or start drafting directly.</p></div></li>
-          <li><span class="cl-flow-number">2</span><div><h3>Name the intention</h3><p>Write what you want to ask. If useful, select confirmed preferences and inspect or disable conversation context.</p></div></li>
-          <li><span class="cl-flow-number">3</span><div><h3>Review alternative wording</h3><p>Optional LLM suggestions appear as candidates—not as a decision about what you should say.</p></div></li>
-          <li><span class="cl-flow-number">4</span><div><h3>Edit, reject, or send</h3><p>Choose a suggestion only if it helps. Edit it in the composer or keep your own words; nothing reaches the partner until <strong>Send</strong>.</p></div></li>
-          <li><span class="cl-flow-number">5</span><div><h3>Hear the other side</h3><p>The partner can explain, disagree, pause or continue. Clarify does not decide the partner's meaning or assume agreement.</p></div></li>
-        </ol>
-        <div class="cl-feature cl-feature-reverse">
-          <figure class="cl-shot cl-shot-portrait">
-            <a href="../images/clarify/live-ai.png" data-zoom data-caption="Real Find the words panel using fictional scenario data. It shows optional conversation context, an editable intention and generated wording options.">
-              <img src="../images/clarify/live-ai.png" width="400" height="895" loading="lazy" decoding="async" alt="The real Clarify writing panel shows context selection, the sentence Maybe a bit later, an editable intention and two wording suggestions with separate Use this controls." />
+        <div class="cl-interaction-layout">
+          <figure class="cl-shot cl-assistant-shot">
+            <a href="../images/clarify/live-ai.png" data-zoom data-caption="The Find the words panel: selected context, an editable goal and generated wording options.">
+              <img src="../images/clarify/live-ai.png" width="400" height="895" loading="lazy" decoding="async" alt="Clarify's Find the words panel shows context controls, an editable communication goal, selected preferences and wording options with Use this buttons." />
             </a>
-            <figcaption>The writing assistant presents alternatives. “Use this” fills the draft; it does not send a message.</figcaption>
+            <figcaption>The “Find the words” panel.</figcaption>
           </figure>
-          <div class="cl-feature-text">
-            <h3>Why make suggestions reversible?</h3>
-            <p>An apparently polished sentence can soften a boundary, add an assumption, or simply sound unlike the person who needs to speak. Clarify treats generated text as a proposal that can be inspected and changed.</p>
-            <p>The person can instead type or choose a useful phrase. The intention is the reference point; the generated sentence is not the final authority.</p>
-            <p class="cl-small-note">This is a design rationale. It does not yet establish benefit for autistic participants or communication partners.</p>
-          </div>
+          <ol class="cl-flow">
+            <li><span class="cl-flow-number">1</span><div><h3>Choose the context</h3><p>Select a message, inspect the conversation context and choose which saved preferences to include.</p></div></li>
+            <li><span class="cl-flow-number">2</span><div><h3>State your goal</h3><p>Write what you want to express. A clearer time, a different place or a boundary can become the starting point.</p></div></li>
+            <li><span class="cl-flow-number">3</span><div><h3>Explore wording</h3><p>Request alternatives from the model. Choose one, try another or continue with your own words.</p></div></li>
+            <li><span class="cl-flow-number">4</span><div><h3>Edit, then share</h3><p>“Use this” places a suggestion in the private composer. Revise it there and press <strong>Send</strong> when ready.</p></div></li>
+          </ol>
         </div>
       </section>
 
-      <!-- 03: System implementation -->
       <section class="cl-section" id="implementation" aria-labelledby="implementation-title">
         <div class="cl-section-heading">
-          <p class="cl-kicker">03 / System implementation</p>
-          <h2 id="implementation-title">A working Electron application with distinct private and shared states.</h2>
-          <p class="cl-section-lede">The architecture makes the transition from thinking to sharing explicit. A request to an AI service and a message sent to a person are different events.</p>
+          <h2 id="implementation-title">A working model-to-message flow.</h2>
+          <p class="cl-section-lede">The Electron application connects a React/TypeScript interface to the DeepSeek API and maintains separate draft and conversation states.</p>
         </div>
-        <div class="cl-state-model" aria-label="Private and shared state architecture">
-          <div class="cl-state-card">
-            <p class="cl-state-label">Private authoring state</p>
-            <h3>Intent, preferences, suggestions, draft</h3>
-            <p>The writer can inspect the selected context, request alternatives, change the wording and decide what to keep.</p>
-            <small>Not displayed in the partner window.</small>
-          </div>
-          <div class="cl-state-arrow" aria-label="Only a deliberate send shares the final message">
-            <span>Explicit Send</span><strong aria-hidden="true">→</strong>
-          </div>
-          <div class="cl-state-card">
-            <p class="cl-state-label">Shared conversation state</p>
-            <h3>Sent message, partner response</h3>
-            <p>Only the chosen message enters the shared view. The partner can respond; a simulated partner is used for solo demonstrations.</p>
-            <small>Not a cross-device messaging service.</small>
-          </div>
+        <div class="cl-state-model" aria-label="Message state transition">
+          <div class="cl-state-card"><h3>Private authoring</h3><p>Goal, selected context, preferences, wording options and editable draft</p></div>
+          <div class="cl-state-arrow"><span>Send</span><strong aria-hidden="true">→</strong></div>
+          <div class="cl-state-card"><h3>Shared conversation</h3><p>Final message and partner response</p></div>
         </div>
         <div class="cl-tech-grid">
-          <article><h3>Electron / React / TypeScript</h3><p>Desktop windows and conversation-first UI, with component states for the assistant panel, composer, partner perspective and bilingual controls.</p></article>
-          <article><h3>LLM integration</h3><p>On-demand wording requests through a configured OpenAI-compatible API. Inputs can include the selected message, stated goal, selected confirmed preferences and bounded conversation context.</p></article>
-          <article><h3>Private / shared separation</h3><p>Drafts and assistance goals remain separate from sent text. Generating or choosing a suggestion is not equivalent to publishing it.</p></article>
-          <article><h3>Optional non-LLM pathways</h3><p>Direct typing and fixed phrases are always available. Optional local Whisper dictation puts recognized words into the private composer for review.</p></article>
+          <article><h3>On-demand generation</h3><p>Each wording request combines the stated goal with the selected message, confirmed preferences and a bounded conversation history. Responses become selectable candidates in the assistant panel.</p></article>
+          <article><h3>Review before sending</h3><p>Generating and selecting a suggestion update the author's workspace. An explicit send event publishes the final text to a separate local partner-facing window.</p></article>
+          <article><h3>Multiple ways to compose</h3><p>Direct typing, reusable phrases and optional local Whisper dictation feed the same editable composer.</p></article>
+          <article><h3>A two-sided walkthrough</h3><p>The writer and partner views run on one computer. A simulated partner responds after a message is sent, allowing the complete exchange to be explored.</p></article>
         </div>
-        <div class="cl-feature">
-          <figure class="cl-shot cl-shot-partner">
-            <a href="../images/clarify/partner.png" data-zoom data-caption="The second local Clarify window showing a fictional conversation. The AI partner's response is labelled as simulated.">
-              <img src="../images/clarify/partner.png" width="660" height="780" loading="lazy" decoding="async" alt="Actual Clarify partner-facing window showing the sent question about a meeting time and an explicitly labelled AI-simulated partner reply." />
-            </a>
-            <figcaption>Partner-facing view on the same computer. The displayed reply is generated for the fictional demonstration.</figcaption>
-          </figure>
-          <div class="cl-feature-text">
-            <h3>A two-sided flow, not a two-device service</h3>
-            <p>Alongside the writer's view, the prototype has a separate local partner-facing window. In demonstration mode, a fictional partner named Lin produces AI replies only after the writer sends a message.</p>
-            <p>This allows the interaction sequence to be examined without treating the simulated partner as a real autistic participant or a real communication partner.</p>
-            <p><strong>Service boundary:</strong> when the online LLM is used, the selected request content is sent to the model provider. Keeping a draft private from the partner does not mean the provider receives no context. The interaction lets the person choose whether and what to request.</p>
+        <details class="cl-details cl-setup">
+          <summary>Build and API setup</summary>
+          <div class="cl-transcript">
+            <p>The portable build runs on 64-bit Windows. Configure an OpenAI-compatible service for live suggestions; optional speech input uses a separate local Whisper model.</p>
+            <p>Online requests send the chosen request content and authentication to the configured model provider. Preferences and service settings can be stored locally. Drafts are kept separate from the partner-facing conversation.</p>
           </div>
-        </div>
+        </details>
       </section>
 
-      <!-- 04: Demonstration -->
-      <section class="cl-section" id="demo" aria-labelledby="demo-title">
-        <div class="cl-section-heading">
-          <p class="cl-kicker">04 / Demonstration</p>
-          <h2 id="demo-title">A complete clarification exchange in the runnable prototype.</h2>
-          <p class="cl-section-lede">These are application captures—not constructed concept illustrations. Every message shown is fictional.</p>
-        </div>
-        <figure class="cl-demo-shot cl-shot">
-          <a href="../images/clarify/conversation.png" data-zoom data-caption="Fictional example in the running Clarify application: a rewritten question has been sent, and Lin has responded in the AI demo. No target-user session was conducted.">
-            <img src="../images/clarify/conversation.png" width="1440" height="950" loading="lazy" decoding="async" alt="Actual Clarify app screenshot showing the revised request for a meeting time, a labelled AI-simulated reply suggesting 4 pm, and the message composer." />
-          </a>
-          <figcaption>The revised question becomes visible only after Send. The demo partner's answer is clearly labelled AI-generated.</figcaption>
-        </figure>
-        <div class="cl-demo-recap">
-          <article><span>Before</span><h3>Private intention</h3><p>“I need to know the time so I can plan when to leave.”</p></article>
-          <article><span>Decision</span><h3>Edited, then sent</h3><p>“Could you let me know a time for tomorrow so I can plan when to leave?”</p></article>
-          <article><span>After</span><h3>The partner replies</h3><p>In this fictional run, Lin clarifies what “later” meant. The writer can continue or disagree.</p></article>
-        </div>
-        <div class="cl-release">
-          <div><h3>Explore the Windows build</h3><p>Clarify 1.0.0 is available as a portable Windows 10/11 (64-bit) research build. A compatible AI service is needed for live suggestions; optional speech recognition requires a separate local model.</p></div>
-          <a class="cl-btn" href="https://github.com/gongjiaxuan/gongjiaxuan.github.io/releases/tag/clarify-v1.0.0">Release and download <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-
-      <!-- 05: Evidence and boundaries -->
-      <section class="cl-section" id="boundaries" aria-labelledby="boundaries-title">
-        <div class="cl-section-heading">
-          <p class="cl-kicker">05 / Evidence &amp; unverified claims</p>
-          <h2 id="boundaries-title">What the prototype demonstrates—and what it does not.</h2>
-        </div>
-        <div class="cl-evidence-grid">
-          <div class="cl-evidence">
-            <h3>Implemented and checked</h3>
-            <ul>
-              <li>A functional Windows desktop app with private writing and local partner-facing views.</li>
-              <li>Working LLM request and response flows using fictional everyday situations.</li>
-              <li>Editable suggestions, explicit sending, simulated replies, pause and error-handling paths.</li>
-              <li>Interface checks at desktop and narrow widths, plus tests of optional local speech workflows.</li>
-            </ul>
-            <p>These are engineering and demonstration checks, not studies of user benefit.</p>
-          </div>
-          <div class="cl-evidence cl-evidence-pending">
-            <h3>Not yet evaluated</h3>
-            <ul>
-              <li>No requirements study or participatory co-design with autistic adults and their chosen partners.</li>
-              <li>No evidence yet that the tool improves understanding, preserves meaning or reduces communication effort.</li>
-              <li>No verified accessibility conformance or sustained real-world use evaluation.</li>
-              <li>No independently authenticated, networked, two-device communication service.</li>
-            </ul>
-            <p>These limitations shape the next research stage rather than constituting completed findings.</p>
-          </div>
-        </div>
-        <div class="cl-next-steps">
-          <h3>Next research questions</h3>
-          <p>Which moments in everyday exchanges do people actually want help with? When does reviewing AI wording help—or add more work? I plan to investigate these questions through participatory inquiry and compare direct writing, fixed phrases and optional AI drafting, with attention to user control, meaning preservation and both people's workload.</p>
-        </div>
-      </section>
-
-      <!-- 06: Contribution -->
       <section class="cl-section" id="contribution" aria-labelledby="contribution-title">
         <div class="cl-section-heading">
-          <p class="cl-kicker">06 / My contribution</p>
-          <h2 id="contribution-title">Bringing a human–AI research question into an inspectable interaction.</h2>
-          <p class="cl-section-lede">I led the design direction and iteratively developed the functioning prototype, using AI-assisted engineering where appropriate.</p>
+          <h2 id="contribution-title">My contribution</h2>
+          <p class="cl-section-lede">I led the research framing, designed the interaction and iteratively built the desktop prototype, using AI-assisted engineering.</p>
         </div>
         <dl class="cl-contributions">
-          <div><dt>Research framing</dt><dd>Translated questions about communication access, intent and control into a focused design hypothesis and fictional demonstration scenario.</dd></div>
-          <div><dt>Interaction design</dt><dd>Defined the sequence of clarification, user intention, optional suggestion, private revision, explicit Send and partner response.</dd></div>
-          <div><dt>Interface and desktop implementation</dt><dd>Designed and iterated the conversation UI and assistant panel, developed in Electron, React and TypeScript.</dd></div>
-          <div><dt>LLM and state integration</dt><dd>Implemented and tested on-demand model-assisted wording, selected context and preferences, and the private/shared-state boundary of the two-sided flow.</dd></div>
-          <div><dt>Engineering verification</dt><dd>Used fictional scenario walkthroughs, model-call checks, interface regression tests and explicit limitation reviews to prepare the next research iteration.</dd></div>
+          <div><dt>Interaction design</dt><dd>Defined the goal-first writing flow, context and preference controls, alternative wording, private revision and explicit sharing.</dd></div>
+          <div><dt>Prototype development</dt><dd>Built the Electron/React interface, integrated model requests and responses, and connected the writer and partner-facing states.</dd></div>
+          <div><dt>Engineering checks</dt><dd>Checked live model calls, conversation flows, narrow layouts and optional speech input through scenario walkthroughs and regression tests.</dd></div>
         </dl>
-        <p class="cl-contribution-note">Clarify is an early, continuing research prototype. Its design and engineering checks are not claims of clinical use, user effectiveness, or a completed participant study.</p>
-      </section>
-
-      <aside class="cl-end" aria-labelledby="cl-end-title">
-        <div>
-          <p class="cl-kicker">Ongoing HCI research · 2026</p>
-          <h2 id="cl-end-title">A working question, not a finished answer.</h2>
-          <p>The prototype is a way to make assumptions about AI assistance, communication and agency concrete enough to question and test.</p>
+        <div class="cl-progress" id="boundaries">
+          <h3>Research in progress</h3>
+          <p>The current stage is a functioning prototype with engineering checks. Next, I plan to study it with intended users and their communication partners, examining when wording support helps, how it affects meaning and how much review it requires.</p>
         </div>
-        <a class="cl-btn" href="https://github.com/gongjiaxuan/gongjiaxuan.github.io/releases/tag/clarify-v1.0.0">Clarify 1.0.0 <span aria-hidden="true">↗</span></a>
-      </aside>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -279,5 +189,13 @@
       </div>
     </footer>
   </div>
+  <dialog class="image-dialog" aria-labelledby="image-caption">
+    <div class="dialog-toolbar">
+      <a class="text-link" id="image-original" target="_blank" rel="noopener">Open full size</a>
+      <button type="button" data-close-image aria-label="Close image">×</button>
+    </div>
+    <div class="dialog-image-area"><img id="image-enlarged" alt="" /></div>
+    <p id="image-caption"></p>
+  </dialog>
 </body>
 </html>
