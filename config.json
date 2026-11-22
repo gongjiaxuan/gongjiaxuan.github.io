@@ -6,7 +6,7 @@
     "scholar": "https://scholar.google.com/citations?user=FtQ2NOUAAAAJ",
     "github": "gongjiaxuan",
     "photo": "images/photo.png",
-    "cvPath": "cv/CV_JiaxuanGong_HCI+.pdf",
+    "cvPath": "cv/Jiaxuan_Gong_CV.pdf",
     "tagline": ""
   },
   "hero": {
@@ -16,7 +16,7 @@
   "about": {
     "paragraphs": [
       "I recently completed my M.F.A. in Design Science at <a href=\"https://sodcn.jiangnan.edu.cn/\" target=\"_blank\" rel=\"noopener\">Jiangnan University, School of Design</a>, advised by <a href=\"https://sodcn.jiangnan.edu.cn/info/1084/4119.htm\" target=\"_blank\" rel=\"noopener\">Prof. Feng Wang</a>. I am a design-trained HCI researcher working across human-AI interaction, accessibility, and immersive interaction. I combine interactive prototyping with mixed-methods evaluation, including surveys, interviews, structural equation modelling, thematic analysis, and systematic review.",
-      "My current work includes a first-author systematic review of generative AI for accessibility in HCI (7,184 unique records screened; 703 full texts assessed; 248 studies retained) and a co-first-author study of VR acceptance in cultural heritage (N=566 survey and 20 interviews, published in <i>Heritage</i>). I also build and evaluate AR applications, interactive installations, and physical-computing prototypes.",
+      "My current work includes a first-author systematic review of generative AI for accessibility in HCI (7,184 records screened, 679 full texts assessed and 240 papers included) and a co-first-author study of VR acceptance in cultural heritage (N=566 survey and 20 interviews, published in <i>Heritage</i>). I also build and evaluate AR applications, interactive installations, and physical-computing prototypes.",
       "Outside research, I enjoy experimenting with creative coding tools and caring for my three companion birds: a lutino cockatiel named 凤梨 (Fengli) and two lovebirds."
     ],
     "highlight": "I am seeking PhD opportunities in human-AI interaction, accessibility, creativity support, and immersive HCI. I am particularly interested in how interactive AI systems affect user agency, reflection, trust, and participation, and in evaluating these systems through mixed-methods HCI research."
@@ -81,18 +81,18 @@
       "authorNote": ""
     },
     {
-      "year": "In preparation",
-      "timelineGroup": "In preparation",
-      "sortDate": "9999-12-31",
-      "title": "Generative AI for Accessibility in HCI: A Systematic Review of Evaluation, Participation, and Design Responsibilities",
+      "year": "Current manuscripts",
+      "timelineGroup": "Current manuscripts",
+      "sortDate": "2026-11-18",
+      "title": "Generative AI and Accessibility: A Systematic Review of Applications, Design, and Evaluation",
       "authors": [
         "Jiaxuan Gong",
-        "Zhengyang Lu",
+        "Siqin Wang",
         "Feng Wang"
       ],
-      "venue": "7,184 unique records screened; 703 full texts assessed; 248 studies retained",
+      "venue": "International Journal of Human–Computer Interaction",
       "doi": "",
-      "badge": "In Preparation",
+      "badge": "Under peer review since 18 November 2026",
       "badgeType": "prep",
       "authorNote": "First author"
     },
