@@ -1,0 +1,46 @@
+MeetingCopilot NUS — local modified build, 20 October 2026.
+
+Based on MeetingCopilot by JWM0203, official v0.2.0-beta.1,
+commit 478f354d746ead5a4c15d666841f60ef008dc4f6.
+https://github.com/JWM0203/MeetingCopilot
+Licensed under Apache License 2.0; see LICENSE.
+
+This local build adds model-free multi-document retrieval, provenance metadata,
+a separate profile, short English and complete Chinese answer sections, and
+explicit backend validation. Application identity, main/preload IPC, answer
+UI, streaming adapter, and packaging are modified. It is not an official release.
+Private interview documents, indexes, API credentials and validation reports
+are stored separately in the user's local profile and are not part of this build.
+
+Local upgrade 0.2.0-nus.2, 20 October 2026: adds speaker-labelled conversation
+context, exact earlier speech excerpts, distinct unspoken AI-draft history,
+short continuation/transition/question modes, and optional pause-gated coaching.
+Microphone recovery exposes device selection while stopped, falls back from a
+missing saved device only when requested, reports startup errors visibly, and
+cleans up partial/expired starts. System-default device choices persist.
+
+Local upgrade 0.2.0-nus.3: adds explicit selectable speech/draft targets,
+visible latest applicant transcription and per-answer target snapshots, plus
+evidence-grounded expansion with original-paper/interview retrieval.
+
+Local upgrade 0.2.0-nus.4: selects transcript utterances directly from the left
+pane, shares explicit selection across both panes with visible role labels,
+and replaces the target dropdown with an inline current-target preview.
+
+Local upgrade 0.2.0-nus.5: uses a more natural spoken style while preserving
+coauthor and personal-contribution boundaries, keeps PDF scale-item codes in
+their measurement sections, and pairs bounded same-paper source excerpts for
+measurement, qualitative explanation and sample/method context. Retrieval is
+local; generated answers still use the configured model provider.
+
+Local upgrade 0.2.0-nus.6, 21 October 2026: preserves the original question
+with selected speech and drafts, inherits it through later expansions, and
+keeps response purpose separate from later conversation topics. Method-purpose
+expansions retrieve explanatory design context instead of always prioritizing
+participant quotations. The current selection shows its associated question.
+The session archive preserves all retained final speech and AI turns without
+the previous 500-segment / 200-draft caps. Bounded local history recall is shared
+across answer, continuation, expansion, transition and suggested-question modes;
+actual speech and unspoken drafts remain distinct. Per-answer speech coverage is
+visible. Final ASR results are routed by speech-start time across session switches.
+History selection is bounded and is not a guarantee of complete model recall.

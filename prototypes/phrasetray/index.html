@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>PhraseTray | Interactive storytelling prototype</title>
+  <meta name="description" content="An interactive research prototype for arranging photos, words and story moments, with optional AI wording support.">
+  <link rel="canonical" href="https://gongjiaxuan.github.io/prototypes/phrasetray/">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://api.openai.com; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <script src="openai.js?v=5" defer></script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="study.css?v=5">
+  <script src="compare.js" defer></script>
+  <script src="materials.js?v=5" defer></script>
+  <script src="feelings.js?v=3" defer></script>
+  <script src="narrative.js?v=5" defer></script>
+  <script src="suggestions.js?v=5" defer></script>
+  <script src="telling.js?v=5" defer></script>
+  <script src="voice-clip.js" defer></script>
+  <script src="relations.js" defer></script>
+  <script src="moments.js" defer></script>
+  <script src="workspace.js?v=6" defer></script>
+  <link rel="stylesheet" href="moments.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="relations.css">
+  <link rel="stylesheet" href="studio-v3.css">
+  <script src="studio-v3.js" defer></script>
+</head>
+<body>
+  <section id="entry" aria-labelledby="entry-title">
+    <a class="back-projects" href="https://gongjiaxuan.github.io/projects/phrasetray.html">← Projects</a>
+    <div class="entry-body">
+      <h1 id="entry-title">PhraseTray</h1>
+      <p class="entry-intro">Tell a personal story with photos and words.</p>
+      <div class="entry-layout">
+      <fieldset id="entry-choices"><legend>Choose a story</legend><div id="entry-cards" class="example-choices"></div></fieldset>
+      <div class="entry-access">
+      <form id="connect-form" method="post" autocomplete="off">
+        <label for="access-key">Your OpenAI API key</label>
+        <input id="access-key" type="password" required maxlength="1024" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="key-use">
+        <p id="key-use">Your key stays in this tab. AI requests go directly to OpenAI and use your account’s credits.</p>
+        <button class="solid" type="submit" id="connect">Open workspace</button>
+        <button type="button" id="try-demo">Try the example without an API key</button>
+        <p id="entry-status" role="status" aria-live="polite"></p>
+      </form>
+      <button type="button" id="return-local" hidden>Back to my story</button>
+      <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">Get an OpenAI API key ↗</a>
+      <noscript><p>Turn on JavaScript to open PhraseTray.</p></noscript>
+      </div></div>
+    </div>
+  </section>
+  <div id="workspace" hidden inert>
+  <header class="appbar">
+    <h1 class="brand">PhraseTray</h1><nav class="jump" aria-label="Story workspace"><button aria-controls="materials">Remember</button><button aria-controls="story">Compose</button><button aria-controls="help">Tell</button></nav>
+    <div class="utilities"><button id="save-device">Save on this device</button><details id="session-menu"><summary aria-label="Stories and settings">More</summary><div class="session-actions"><button id="new-open">New story</button><button id="examples-open">Examples</button><button id="shelf-open">Saved stories</button><button id="text-size" aria-pressed="false">Larger text</button><button id="disconnect">Disconnect AI</button></div></details></div>
+  </header>
+
+  <main>
+    <aside id="materials" class="materials" aria-labelledby="mh">
+      <div class="panehead"><span class="pane-icon" aria-hidden="true"><span class="pict pict-photo"></span></span><h2 id="mh">Your materials</h2></div>
+      <div class="panebody">
+        <div class="photo-desk"><figure id="picture"><span id="source-scene"><img id="photo" width="1100" height="733" alt=""><span id="source-pins" role="group" aria-label="Details in this picture"></span></span><figcaption id="photo-caption"></figcaption></figure>
+        <div id="picture-tools" class="actions" hidden><button id="pick-detail">Pick a detail</button><button id="use-picture">Use whole picture</button></div>
+        <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="material-actions"><button id="upload">Add photo</button><button id="find">Find photo words</button></div>
+        </div><div class="material-tray"><section id="detail-shelf" hidden><h3>Photo details</h3><div id="detail-thumbs"></div></section>
+        <section id="suggested-block" hidden><h3 id="candidates-heading">Words from photo</h3><div id="candidates"></div></section>
+        <form id="word-form"><label id="detail-label" for="new-word">Add a word or detail</label><div id="short-answers" role="group" aria-labelledby="detail-label" hidden></div><div class="inputrow"><input id="new-word" maxlength="180" autocomplete="off" placeholder="e.g. my daughter"><button type="submit">Add to story</button></div><button type="submit" value="tray" id="keep-word">Keep in word tray</button></form>
+        <details id="photo-question" hidden><summary>Help me start<span class="disclosure" aria-hidden="true"></span></summary>
+          <div id="detail-prompts"><button>Where was this?</button><button>Who was this for?</button><button>What do you remember?</button><button value="free">My own words</button></div>
+        </details>
+        <button id="skip-question" class="utility" hidden>Skip question</button>
+        <section id="arrangement" aria-labelledby="order-heading"><div class="trayhead"><h3 id="order-heading">Word tray</h3><div id="tray-tools">
+          <button id="earlier" aria-label="Move selected word earlier" title="Move earlier">←</button><button id="later" aria-label="Move selected word later" title="Move later">→</button><button id="remove" aria-label="Remove selected word" title="Remove word">×</button>
+        </div></div>
+        <div id="tiles" role="group" aria-labelledby="order-heading"></div>
+        <div id="focus-tools" hidden><button id="use-word" class="solid">Add to telling</button><button id="focus-word">Focus on this</button><span id="word-source" class="note"></span></div></section>
+        <details id="other-tools"><summary>More tools<span class="disclosure" aria-hidden="true"></span></summary><button id="more-detail" class="utility" hidden>Tell a little more</button>
+        <details id="illustration-options"><summary>Illustration<span class="disclosure" aria-hidden="true"></span></summary><button id="illustrate"><span class="pict pict-palette" aria-hidden="true"></span>Illustrate my words</button></details></details>
+        <p id="media-status" class="note" role="status"></p></div>
+      </div>
+    </aside>
+    <section id="story" aria-labelledby="sh">
+      <div class="panehead"><span class="pane-icon" aria-hidden="true"><span class="pict pict-book"></span></span><h2 id="sh">Compose</h2></div>
+      <div class="document">
+        <p id="sample-label" class="sample-label" hidden>Example story</p>
+        <input id="story-title" aria-label="Story title" maxlength="100" placeholder="Story title">
+        <section aria-labelledby="queue-title" id="moment-plan">
+          <div class="boardbar"><h3 id="moment-count">Story moments</h3><div aria-label="View" class="view-switch"><button id="view-board" aria-pressed="true">Board</button><button id="view-list" aria-pressed="false">List</button></div><button id="add-material">Add material</button></div>
+          <button id="mobile-preview" hidden>Preview story</button><h3 id="queue-title" class="sr-only">Telling order</h3><ol id="moment-list"></ol>
+          <p id="plan-empty" class="note">Choose a photo detail or one of your words.</p>
+          <p id="plan-status" class="sr-only" role="status"></p>
+        </section>
+
+        <aside id="inspector" aria-label="Selected moment"><h3 id="inspect-heading" tabindex="-1">Selected moment</h3><div id="inspect-content"></div><button id="back-board">Back to moments</button>
+          <div class="actions" id="moment-tools" hidden><button id="pair-moment">Pair with…</button><button id="edit-moment">Edit moment</button><div class="order-tools"><button id="move-up">← Earlier</button><button id="move-down">Later →</button><details id="other-moment-actions"><summary>More</summary><button id="copy-moment">Duplicate</button><button id="drop-moment">Remove</button></details></div></div><button id="undo-drop" class="utility" hidden>Undo removal</button>
+          <div id="related-moments" hidden><h3>With this moment</h3><div id="related-list"></div></div>
+          <button id="undo-relation" class="utility" hidden>Undo pair edit</button>
+
+        </aside>
+        <div id="draft-tools">        <details id="writing-panel"><summary>Writing help<span class="disclosure" aria-hidden="true"></span></summary><div class="settings-block">
+        <label for="length">Suggestion length</label><select id="length"><option value="sentence">One sentence</option><option value="paragraph">One paragraph</option><option value="story">Full story</option></select>
+        <details id="moods"><summary>How I felt<span class="disclosure" aria-hidden="true"></span></summary><div id="feeling-tracks"></div></details>
+        <div id="phrase-help" hidden><h3 id="phrase-heading"></h3><div id="phrase-options"></div></div>
+        <button id="generate" class="solid">Suggest wording</button><p id="status" class="note" role="status"></p></div>
+        <section id="suggestions" aria-labelledby="suggestion-heading" hidden>
+          <h3 id="suggestion-heading">Suggested wording</h3>
+          <p id="candidate-source" class="note"></p>
+          <p id="candidate-line" aria-live="polite"></p>
+          <div class="actions"><button id="use-candidate" class="solid">Use this sentence</button><button id="listen-candidate">Listen</button><button id="edit-candidate">Edit first</button></div>
+          <div id="candidate-nav" class="actions"><button id="prev-candidate" aria-label="Previous suggestion">←</button><span id="candidate-count"></span><button id="next-candidate" aria-label="Next suggestion">→</button></div>
+          <button id="use-group" class="utility" hidden>Use whole passage</button>
+        </section>
+        <details id="review" hidden><summary><span class="pict pict-tabs" aria-hidden="true"></span>View my edits<span class="disclosure" aria-hidden="true"></span></summary>
+          <div id="edit-list"></div><button id="undo-line" hidden>Undo last edit</button></details>
+        </details>
+        <details id="draft-panel"><summary>Story draft<span class="disclosure" aria-hidden="true"></span></summary>
+        <div id="reading"><p id="sentence-kind"></p><div id="passage"></div></div>
+        <div id="actions" class="actions"><button id="write">Add a sentence</button><button id="tell">Read draft</button></div></details>
+        </div><p id="save-status" class="note" role="status"></p>
+      </div>
+    </section>
+    <aside class="help" id="help" aria-labelledby="hh">
+      <div class="panehead"><span class="pane-icon" aria-hidden="true"><span class="listener-icon">👂</span></span><h2 id="hh">Tell your story</h2></div>
+      <div class="panebody">
+        <div class="tell-options"><h3 id="tell-title"></h3><label for="lead">Start each moment with</label><select id="lead"><option value="mixed">Pictures and words</option><option value="photo">Photo first</option><option value="words">Words first</option><option value="voice">My recording first</option></select></div><figure id="preview-card"><div id="preview-content"></div><button id="preview-picture" hidden>Show picture</button><button id="preview-reveal" type="button" hidden>Show words</button><audio id="preview-voice" aria-label="Preview my recording" hidden controls></audio><figcaption id="preview-count"></figcaption></figure>
+        <label id="hold-control" hidden><input type="checkbox" id="hold-words"> Show words on tap</label>
+        <div id="start-actions" class="actions"><button id="share-start" class="solid">Start telling</button><button id="share-here" hidden>Start here</button></div>
+
+      </div>
+    </aside>
+  </main>
+  <dialog id="line-dialog" aria-labelledby="line-heading"><form id="line-form">
+    <h2 id="line-heading">Edit sentence</h2>
+    <label class="sr-only" for="own-text">My wording</label><textarea id="own-text" rows="3" maxlength="1600" required></textarea>
+    <details id="edit-word"><summary>Change one word<span class="disclosure" aria-hidden="true"></span></summary><div id="word-picks" class="actions"></div></details>
+    <div id="actors" hidden><span id="who-label">Who?</span><div class="actions" id="actor-options" role="group" aria-labelledby="who-label"></div></div>
+    <div id="travel-options" class="actions" role="group" aria-label="How I got there" hidden></div>
+    <div class="actions"><button class="solid" type="submit">Use my wording</button><button type="button" id="line-to-plan">Add to telling</button><button type="button" id="cancel-line">Cancel</button></div></form></dialog>
+  <dialog id="tell-dialog" aria-labelledby="tell-heading"><div class="menuhead"><h2 id="tell-heading">My story</h2><button id="end-tell">Back to story</button></div>
+    <img id="tell-photo" alt=""><p id="tell-line" aria-live="polite"></p>
+    <div class="tell-controls"><button id="prev-line">Previous</button><span id="tell-count"></span><button id="next-line">Next</button><button id="speak">Read aloud</button></div><p class="note" id="voice-status" role="status"></p></dialog>
+  <dialog id="pair-dialog" aria-labelledby="pair-heading"><div class="menuhead"><h2 id="pair-heading">Choose another moment</h2><button id="pair-close">Cancel</button></div>
+    <div id="pair-cards"></div><div id="pair-choices"></div>
+    <form id="pair-form" hidden>
+      <fieldset id="pair-decision"><legend>Tell these together?</legend>
+        <label><input type="radio" name="grouping" value="together"> Together</label><label><input type="radio" name="grouping" value="separate"> Separately</label><label><input type="radio" name="grouping" value="unsure"> Decide later</label>
+      </fieldset>
+      <details id="pair-details"><summary>About these moments<span class="disclosure" aria-hidden="true"></span></summary>
+        <label for="pair-occasion">Same occasion?</label><select id="pair-occasion"><option value="">Leave open</option><option value="same">Yes</option><option value="different">No</option><option value="unsure">I’m not sure</option></select>
+        <label for="pair-memory">One reminds me of the other</label><select id="pair-memory"><option value="">Leave open</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">I’m not sure</option></select>
+        <label for="pair-note">My private note</label><textarea id="pair-note" maxlength="420" rows="2"></textarea>
+      </details>
+      <details id="pair-help"><summary>AI suggestion<span class="disclosure" aria-hidden="true"></span></summary>
+        <button type="button" id="pair-ask">Ask about these two</button><p class="note">Sends only their words to OpenAI.</p>
+        <div id="pair-offer" hidden><p id="offer-text"></p><div class="actions"><button id="offer-use" type="button">Try this</button><button type="button" id="offer-dismiss">Dismiss</button></div></div>
+        <p id="offer-history" class="note" hidden></p><p id="pair-status" class="note" role="status"></p></details>
+      <div class="pair-footer"><button type="submit" id="pair-save" class="solid">Save</button><button type="button" id="pair-remove" hidden>Remove pairing</button></div>
+    </form>
+  </dialog>
+  <dialog id="crop-dialog" aria-labelledby="crop-title">
+    <div class="menuhead"><h2 id="crop-title">Pick a detail</h2><button id="crop-cancel">Cancel</button></div>
+    <p id="crop-hint">Tap the picture or use the arrow keys.</p>
+    <button id="crop-surface" type="button" aria-label="Position the close-up" aria-describedby="crop-hint"><img id="crop-photo" alt=""><span id="crop-box"></span></button><span id="crop-location" class="sr-only" role="status"></span>
+    <div id="crop-inspect"><h3>Selected detail</h3><div id="crop-preview"></div><label for="crop-size">Detail size</label><input id="crop-size" type="range" min="15" max="95" value="48">
+    <button id="crop-use" class="solid">Add detail to story</button></div>
+  </dialog>
+  <dialog id="caption-dialog" aria-labelledby="caption-heading"><form id="caption-form">
+    <h2 id="caption-heading">Edit moment</h2><div id="word-history" hidden><h3>Earlier wording</h3><p id="prior-words" dir="auto"></p><button type="button" id="restore-words">Use these words</button></div>
+    <label for="moment-caption">Words to show</label>
+    <textarea id="moment-caption" rows="3" maxlength="1600"></textarea>
+    <details id="caption-words"><summary>Choose from my words<span class="disclosure" aria-hidden="true"></span></summary><div id="caption-choices" class="actions"></div></details>
+    <button id="cue-help" type="button">Help me phrase this</button>
+    <p id="cue-status" class="note" role="status"></p><div id="cue-alternatives"></div>
+    <details id="voice-editor"><summary>My voice<span class="disclosure" aria-hidden="true"></span></summary>
+      <p class="note">Record up to 20 seconds on this device.</p><div class="actions"><button type="button" id="record-voice">Record</button><button type="button" id="discard-voice" hidden>Remove recording</button></div>
+      <audio id="clip-preview" controls hidden></audio><p id="clip-status" role="status" class="note"></p>
+    </details>
+    <div class="actions"><button id="caption-save" class="solid" type="submit">Save words</button><button id="caption-cancel" type="button">Cancel</button></div>
+  </form></dialog>
+  <dialog id="share-dialog" aria-label="Telling my story"><div class="share-top"><div class="progress-wrap"><span id="tell-progress" aria-live="polite"></span><span id="tell-segments" aria-hidden="true"></span></div><details id="seen-menu" hidden><summary>Look back</summary><div id="seen-list"></div></details><button id="resume-place" hidden>Return to my place</button><button id="share-end">Back to editing</button></div>
+    <div id="shared-content" aria-live="polite" aria-atomic="true"></div>
+    <audio id="shared-voice" aria-label="My recorded voice" controls hidden></audio>
+    <div class="share-bar"><button id="share-back">Previous</button><button id="share-next" class="solid">Show next</button><button id="share-reveal" hidden>Show words</button><button id="share-finish" hidden>Finish</button><button id="share-more" hidden>Show picture</button><button id="share-whole">Show whole picture</button><button id="clear-point" hidden>Clear pointer</button><button id="share-speak">Read aloud</button></div>
+    <p id="share-status" class="note" role="status"></p>
+  </dialog>
+  <dialog id="examples-dialog" aria-labelledby="examples-heading"><div class="menuhead"><h2 id="examples-heading">Choose a story</h2><button id="examples-close">Close</button></div><div id="workspace-cards" class="example-choices"></div></dialog>
+  <dialog id="shelf" aria-labelledby="shelf-title"><div class="menuhead"><h2 id="shelf-title">Saved on this device</h2><button id="shelf-close">Close</button></div><div id="saved-list"></div></dialog>
+  </div>
+</body>
+</html>

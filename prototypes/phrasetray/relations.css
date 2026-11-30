@@ -1,0 +1,36 @@
+#story .sample-label {color:var(--muted);font-size:14px;line-height:1.35;margin:0 0 6px;}
+#moment-tools #pair-moment {background:#e4edf9;color:#263f70;padding-inline:11px;}
+.moment {min-height:58px;padding-block:8px;}
+.moment .cue-image {height:52px;width:52px;}
+.paired-label {display:block;margin-top:3px;color:#274c88;font-size:14px;font-weight:500;}
+.pair-footer {display:flex;align-items:baseline;gap:12px;}
+#pair-remove {background:transparent;color:var(--muted);}
+#related-moments {margin:12px 0;}
+#related-moments h3 {margin-bottom:6px;}
+.saved-pair {display:flex;align-items:center;gap:8px;margin:4px 0;background:#f4f6f9;}
+.saved-pair button:first-child {display:grid;justify-items:start;text-align:start;flex:1;min-width:0;overflow-wrap:anywhere;background:transparent;}
+.relation-state {color:var(--muted);font-size:14px;font-weight:500;}
+.pair-play {margin-right:6px;}
+#pair-dialog {width:min(535px,96vw);max-height:92dvh;overflow:auto;--accent:#d7e6ff;--accent-hover:#c5dbff;}
+#pair-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:6px;margin:16px 0;}
+.pair-card {display:grid;align-content:start;gap:6px;padding:12px;background:#f1f4f7;min-width:0;text-align:start;line-height:1.4;overflow-wrap:anywhere;}
+.pair-number {font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.pair-card .cue-image {width:68px;height:68px;}
+.pair-card .cue-image:not(.cropped) img {height:100%;}
+#pair-choices {display:grid;gap:4px;}
+#pair-choices button {display:block;padding:0;text-align:start;}
+#pair-choices .pair-card {display:flex;align-items:center;padding:8px;min-height:46px;width:100%;}
+#pair-choices .cue-image {width:40px;height:40px;flex:none;}
+#pair-choices button:hover .pair-card {background:var(--selection);}
+#pair-decision {border:none;margin:16px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:4px;}
+#pair-decision legend {font-size:20px;font-weight:600;padding:0;margin-bottom:8px;}
+#pair-decision label {display:flex;gap:6px;align-items:center;min-height:44px;padding:6px 10px;background:var(--tool);cursor:pointer;}
+#pair-decision label:has(:checked) {background:var(--selection);box-shadow:inset 0 -3px var(--active);}
+#pair-decision input {accent-color:var(--active);}
+#pair-details,#pair-help {border-top:1px solid var(--seam);}
+#pair-details label {display:block;margin:8px 0 4px;}
+#pair-occasion {width:100%;}
+#pair-offer {background:#f2eef9;padding:12px;margin:8px 0;}
+#pair-offer p {margin:0 0 8px;}
+#pair-save {margin-top:14px;min-width:90px;}
+@media(max-width:500px){#pair-dialog{padding:16px;} #pair-cards{grid-template-columns:repeat(2,minmax(0,1fr));}#pair-cards:has(>:only-child){grid-template-columns:1fr;}.pair-card{padding:8px;} .saved-pair{flex-wrap:wrap;}}

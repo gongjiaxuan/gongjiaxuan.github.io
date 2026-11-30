@@ -1,0 +1,22 @@
+Clarify 0.5.0 - research and interview demonstration prototype.
+Interaction design and modifications: Jiaxuan Gong, 21 October 2026.
+
+Derived from MeetingCopilot by JWM0203, Apache License 2.0,
+and its local MeetingCopilot NUS modifications. Original source and application
+were not overwritten. See LICENSE and NOTICE-NUS.txt for upstream attribution.
+
+Reused: Electron/React foundation, microphone and system-audio capture,
+Whisper ASR worker/engine, OpenAI-compatible model adapter.
+New: clarification workflow, separate identity and settings, private editable
+questions, explicit local sharing, partner response/pause, input consent,
+source correction, fixed-example comparison and clearly labelled demo mode.
+
+Lucide icons, ISC license: see vendor/lucide/LICENSE.
+Clarify C-mark: custom vector brand asset by this design iteration.
+Concept-slide illustrations are not part of the application interface.
+Lin avatar: generated with image_gen; fictional adult friend, not a real participant.
+Version 0.5 adds connection testing and participant-confirmed encrypted preferences.
+
+Not a clinical device. Not evaluated with autistic participants. No claim of
+accessibility conformance, improved understanding, or research efficacy.
+No interview materials, credentials, or session archives ship in this project.

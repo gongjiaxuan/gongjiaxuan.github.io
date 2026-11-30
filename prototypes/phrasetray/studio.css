@@ -1,0 +1,87 @@
+/* The source, the editable sequence and its projection share one working surface. */
+:root { --paper:#fff; --wash:#f6f7f8; --ink:#20242b; --muted:#515965; --selection:#e3ecff; --active:#3354bd; --seam:#dce0e5; --tool:#edf0f3; --tool-hover:#dfe5eb; font-family:"Segoe UI",Arial,sans-serif; }
+#workspace .appbar { padding:0 28px; min-height:56px; border-bottom:1px solid var(--seam); }
+.brand { letter-spacing:-.7px; font-weight:650; }
+.utilities button,.utilities summary { background:transparent; padding:6px 11px; min-height:40px; }
+.utilities button:hover,.utilities summary:hover {background:var(--tool);}
+#session-menu { position:relative; }
+#session-menu[open] #disconnect {position:absolute;right:0;top:100%;background:white;z-index:3;box-shadow:0 2px 9px #2222;}
+main { grid-template-columns:minmax(230px,26fr) minmax(322px,43fr) minmax(230px,31fr); }
+.materials,.help { background:var(--wash); }
+#story {border-inline:1px solid var(--seam);}
+.panehead,#story .panehead { min-height:57px; padding:10px 24px; gap:9px; }
+.panehead h2 {font-size:16px;font-weight:650;}
+.pane-icon {background:transparent;width:24px;height:24px;}
+.panebody,.document {padding:8px 24px 32px;}
+#story-title { font-size:clamp(25px,2.2vw,34px); letter-spacing:-.8px; line-height:1.23; margin-bottom:24px; }
+#photo {max-height:30dvh;}
+#moment-list {gap:0;margin:0;}
+.moment {min-height:82px;text-align:start;gap:13px;padding:11px 12px;background:white;font-size:18px;font-weight:450;border-bottom:1px solid var(--seam);}
+.moment:hover {background:var(--wash);}
+.moment[aria-pressed=true] {background:var(--selection);box-shadow:inset 3px 0 var(--active);}
+.moment .cue-image {width:58px;height:58px;}
+.sequence-number {font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);min-width:1em;align-self:flex-start;margin-top:2px;}
+#moment-tools {margin:9px 0 18px;gap:3px;}
+#moment-tools button {background:transparent;padding:8px;color:#394659;}
+#moment-tools button:hover:enabled {background:var(--tool);}
+#moment-tools button:disabled {color:#797f87;}
+#story #draft-panel summary,#help #writing-panel>summary {background:transparent;border-top:1px solid var(--seam);padding:8px 0;}
+#draft-panel,#writing-panel {margin-top:22px;}
+#save-device {background:var(--tool);}
+#voice-editor {margin-top:14px;border-top:1px solid var(--seam);}
+#voice-editor .actions,#clip-preview {margin-top:8px;}
+.voice-indicator {margin-left:auto;align-self:center;}
+#preview-voice {max-width:100%;margin-top:6px;}
+#clip-preview,#shared-voice {max-width:100%;}
+#start-actions {margin-top:8px;}
+#start-actions #share-start {margin:0;}
+.share-top {position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+#seen-menu > summary {padding:7px 12px;background:var(--tool);}
+#seen-list {position:absolute;top:100%;right:0;z-index:2;width:min(300px,84vw);max-height:50dvh;overflow:auto;background:white;padding:6px;box-shadow:0 2px 12px #0002;}
+#seen-list button {width:100%;justify-content:start;text-align:start;margin:2px 0;overflow-wrap:anywhere;}
+#seen-list .cue-image {width:40px;height:40px;flex:none;}
+#shared-voice {flex-shrink:0;align-self:center;}
+#word-history {background:#f2f0f8;padding:12px;}
+#word-history p {margin:4px 0 9px;overflow-wrap:anywhere;}
+#word-history button {min-height:38px;}
+#preview-card {padding:0;background:transparent;}
+#preview-content {background:white; padding:18px 14px;min-height:110px;}
+#preview-content p {font-size:clamp(21px,1.6vw,28px);font-weight:450;}
+#preview-content .cropped {width:min(100%,240px,28dvh);}
+#hold-control {display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:450;}
+#hold-words {width:18px;height:18px;accent-color:var(--active);}
+#start-actions #share-start:enabled,#share-dialog #share-next:enabled,#crop-dialog #crop-use:enabled,#entry #connect:enabled {background:#3655bc;color:white;}
+#start-actions #share-start:enabled:hover,#share-dialog #share-next:enabled:hover,#crop-dialog #crop-use:enabled:hover,#entry #connect:enabled:hover {background:#2d469f;}
+#preview-count {margin-block:9px 5px;}
+#materials #arrangement {margin:14px 0;}
+#materials #tiles {gap:4px;}
+#materials .tile {font-size:15px;min-height:38px;padding:6px 9px;background:#fff0cd;}
+#materials .tile[aria-pressed=true] {background:#ffd77b;}
+#word-form #keep-word {background:transparent;color:#494f57;text-decoration:underline;text-underline-offset:3px;padding-left:0;}
+#materials .inputrow button {padding-inline:10px;}
+#source-scene {display:inline-block;vertical-align:top;position:relative;max-width:100%;line-height:0;}
+#source-scene #photo {width:auto;height:auto;max-width:100%;max-height:30dvh;aspect-ratio:auto;}
+#source-pins {position:absolute;inset:0;pointer-events:none;}
+.source-frame {position:absolute;outline:2px solid white;box-shadow:0 0 0 3px #22385b;}
+.source-pin {position:absolute;width:34px;min-height:34px;padding:0;background:white;color:#20252b;pointer-events:auto;box-shadow:0 1px 3px #0006;}
+.source-pin[aria-pressed=true] {background:var(--active);color:white;z-index:1;}
+#picture-tools button {font-size:14px;}
+#preview-content img {max-height:30dvh;}
+.own-choice {background:#f4f6f7;padding:12px;}
+.own-choice:has(input:checked),.example-card:has(input:checked) {background:var(--selection);}
+@media (min-width:741px) and (max-width:900px){ main{grid-template-columns:minmax(0,27fr) minmax(0,43fr) minmax(0,30fr);} #start-actions{align-items:stretch;} .moment{gap:6px;padding-inline:7px;} }
+@media(max-width:950px){.panebody,.document,.panehead,#story .panehead {padding-inline:15px;}}
+#mobile-preview {display:none;}
+@media(max-width:740px){
+  .jump {position:sticky;top:0;z-index:2;background:white;display:grid;grid-template-columns:repeat(3,1fr);padding:0;gap:0;border-bottom:1px solid var(--seam);}
+  .jump button {min-height:46px;background:white;font-size:16px;}
+  .jump button[aria-pressed=true] {box-shadow:inset 0 -3px var(--active);background:var(--selection);}
+  #workspace[data-panel=materials] main > :not(#materials),#workspace[data-panel=story] main > :not(#story),#workspace[data-panel=help] main > :not(#help) {display:none;}
+  #mobile-preview:not([hidden]) {display:block;margin-bottom:12px;}
+  main {min-height:0;}
+  #materials,#help {min-height:calc(100dvh - 120px);}
+  .utilities {gap:0;}
+  .utilities button,.utilities summary {padding:5px 7px;}
+  #start-actions button {min-height:46px;}
+}
+@media(max-width:740px){#workspace .appbar{padding:0 12px;} #story{border:0;} .moment{min-height:68px;} .materials figure{max-width:100%;}}

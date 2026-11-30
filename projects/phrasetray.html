@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PhraseTray | Personal Storytelling | Jiaxuan Gong</title>
+  <meta name="description" content="An interactive storytelling research prototype for adults with aphasia. Arrange photos and words, review optional AI suggestions and choose what to share.">
+  <link rel="canonical" href="https://gongjiaxuan.github.io/projects/phrasetray.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="stylesheet" href="../academic.css">
+  <link rel="stylesheet" href="clarify.css">
+  <link rel="stylesheet" href="phrasetray.css">
+  <script defer src="../app.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jiaxuan Gong">
+  <meta property="og:title" content="PhraseTray | Personal Storytelling">
+  <meta property="og:description" content="An interactive storytelling prototype with photos, words and optional AI assistance.">
+  <meta property="og:url" content="https://gongjiaxuan.github.io/projects/phrasetray.html">
+  <meta property="og:image" content="https://gongjiaxuan.github.io/images/phrasetray/remember.webp">
+  <meta property="og:image:alt" content="PhraseTray's Remember workspace with a photo strip and selected story details.">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="clarify-case phrasetray-case" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="../index.html" aria-label="Jiaxuan Gong, home">Jiaxuan Gong</a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html#research">Research</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../work.html" aria-current="location">Projects</a>
+        <a href="../about.html">About</a>
+        <a class="nav-cv" href="../cv/Jiaxuan_Gong_CV.pdf">CV
+          <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="cl-breadcrumb">
+        <a class="text-link" href="../work.html#project-phrasetray">Back to projects</a><span aria-hidden="true">/</span><span>PhraseTray</span>
+      </div>
+      <header class="cl-hero">
+        <div class="cl-hero-copy">
+          <p class="cl-eyebrow">Aphasia and personal storytelling</p>
+          <h1>PhraseTray</h1>
+          <p class="cl-deck">Tell a personal story with photos and words.</p>
+          <p class="cl-intro">An interactive research prototype for arranging personal photos and words, shaping a story and deciding what to share.</p>
+          <div class="cl-actions">
+            <a class="cl-btn" href="../prototypes/phrasetray/?example=booth">Try the prototype</a>
+            <a class="cl-btn cl-btn-secondary" href="https://github.com/gongjiaxuan/phrasetray">Source on GitHub</a>
+          </div>
+        </div>
+        <dl class="cl-brief" aria-label="Project at a glance">
+          <div><dt>My role</dt><dd>Research framing, UI/UX design and prototype development</dd></div>
+          <div><dt>Built with</dt><dd>HTML, CSS and JavaScript.<br> Optional OpenAI API connection</dd></div>
+          <div><dt>Stage</dt><dd>Interactive research prototype, in development</dd></div>
+        </dl>
+      </header>
+
+      <figure class="pt-hero-shot cl-shot">
+        <a href="../images/phrasetray/remember.webp" data-zoom data-caption="Remember workspace in the photo-booth example.">
+          <img src="../images/phrasetray/remember.webp" width="1440" height="1000" alt="The Remember workspace shows a photo strip and details the storyteller can bring into their story." fetchpriority="high">
+        </a>
+        <figcaption>The photo-booth example uses constructed story material. Open the prototype to follow it through Remember, Compose and Tell.</figcaption>
+      </figure>
+
+      <section class="cl-section" id="purpose" aria-labelledby="purpose-title">
+        <div class="cl-section-heading"><h2 id="purpose-title">Keep the storyteller's choices visible.</h2></div>
+        <div class="pt-copy-columns cl-copy">
+          <p>PhraseTray explores how adults with aphasia might develop a personal account from a photo, a few words or a remembered detail. The storyteller chooses what each moment means, how moments fit together and when another person sees them.</p>
+          <p>The work began as Story Workspace, where a writer could review a suggested sentence before adding it to a story. PhraseTray develops that interaction into three connected workspaces for recalling details, arranging moments and telling them to someone else.</p>
+        </div>
+      </section>
+
+      <section class="cl-section pt-stage" id="remember" aria-labelledby="remember-title">
+        <div class="cl-section-heading">
+          <h2 id="remember-title">Remember</h2>
+          <p class="cl-section-lede">Pick a detail to begin with. A close-up from the photograph can become a story moment, with words added when the storyteller wants them.</p>
+        </div>
+        <div class="pt-stage-copy cl-copy">
+          <p>Photo regions are chosen directly by the storyteller. The interface shows the detail alongside its place in the original image. A moment can contain a picture, a short phrase or both.</p>
+        </div>
+        <a class="text-link" href="../prototypes/phrasetray/?example=booth">Open the photo-booth example</a>
+      </section>
+
+      <section class="cl-section pt-stage" id="compose" aria-labelledby="compose-title">
+        <div class="cl-section-heading">
+          <h2 id="compose-title">Compose</h2>
+          <p class="cl-section-lede">Arrange moments in a sequence and choose which ones to tell together.</p>
+        </div>
+        <figure class="cl-shot">
+          <a href="../images/phrasetray/compose.webp" data-zoom data-caption="Compose workspace with editable story moments.">
+            <img src="../images/phrasetray/compose.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="The Compose workspace holds the photo-booth story as separate moments that can be selected and arranged.">
+          </a>
+          <figcaption>Each moment keeps its own text and picture as the storyteller arranges the account.</figcaption>
+        </figure>
+        <div class="pt-stage-copy cl-copy">
+          <p>In the example, “Both laughing” and “Mum kept the third photo in the clear pocket of her wallet” can be told together. Pairing records that choice. The storyteller can leave explanations about the connection open, change the wording or undo the decision.</p>
+        </div>
+      </section>
+
+      <section class="cl-section pt-stage" id="tell" aria-labelledby="tell-title">
+        <div class="cl-section-heading">
+          <h2 id="tell-title">Tell</h2>
+          <p class="cl-section-lede">Choose what a listener sees and when the next part appears.</p>
+        </div>
+        <figure class="cl-shot">
+          <a href="../images/phrasetray/tell.webp" data-zoom data-caption="Tell view in the photo-booth example.">
+            <img src="../images/phrasetray/tell.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="The Tell view displays a selected story moment with controls to reveal the next part.">
+          </a>
+          <figcaption>“Show next” gives the storyteller control over the next reveal.</figcaption>
+        </figure>
+        <div class="pt-stage-copy cl-copy">
+          <p>The listener first sees one moment. The wallet detail appears when the storyteller chooses to continue. Pictures and words can be revealed separately, and earlier moments remain available to revisit.</p>
+        </div>
+      </section>
+
+      <section class="cl-section" id="implementation" aria-labelledby="implementation-title">
+        <div class="cl-section-heading"><h2 id="implementation-title">Design and implementation</h2></div>
+        <dl class="cl-contributions">
+          <div><dt>UI/UX design</dt><dd>I designed the three workspaces, photo-detail selection, editable moments, pairing and listener-facing reveal controls.</dd></div>
+          <div><dt>Prototype development</dt><dd>I implemented the browser interface in HTML, CSS and JavaScript, including story state, local saving and an OpenAI API client for optional wording assistance.</dd></div>
+          <div><dt>Trying the prototype</dt><dd>The example mode uses preset AI suggestions. For live AI assistance, the visitor can connect their own OpenAI API key. Requests then go directly to OpenAI using the visitor's account.</dd></div>
+        </dl>
+        <div class="cl-progress">
+          <h3>Research in progress</h3>
+          <p>The current release demonstrates the interaction with constructed examples. Evaluation with adults with aphasia and their communication partners is a planned next stage.</p>
+        </div>
+        <div class="cl-actions">
+          <a class="cl-btn" href="../prototypes/phrasetray/?example=booth">Try PhraseTray</a>
+          <a class="cl-btn cl-btn-secondary" href="https://github.com/gongjiaxuan/phrasetray">Explore the source</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><span>Jiaxuan Gong</span><a href="mailto:gongjiaxuan169@gmail.com">gongjiaxuan169@gmail.com</a></div>
+      <div class="footer-links">
+        <a class="text-link" href="https://scholar.google.com/citations?user=FtQ2NOUAAAAJ">Google Scholar</a>
+        <a class="text-link" href="../cv/Jiaxuan_Gong_CV.pdf">CV</a>
+        <a class="text-link" href="#top">Back to top</a>
+      </div>
+    </footer>
+  </div>
+  <dialog class="image-dialog" aria-labelledby="image-caption">
+    <div class="dialog-toolbar">
+      <a class="text-link" id="image-original" target="_blank" rel="noopener">Open full size</a>
+      <button type="button" data-close-image aria-label="Close image">×</button>
+    </div>
+    <div class="dialog-image-area"><img id="image-enlarged" alt=""></div>
+    <p id="image-caption"></p>
+  </dialog>
+</body>
+</html>
