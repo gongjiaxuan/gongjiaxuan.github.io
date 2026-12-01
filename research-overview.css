@@ -314,3 +314,27 @@
 @media(max-width:700px) {
   .academic-home .home-profile { padding-bottom:25px; }
 }
+
+/* Communication prototypes: project evidence, examples and source in one place. */
+.communication-prototypes { padding-block: 34px 40px; }
+.prototype-overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
+.prototype-overview-card .current-visual { display: block; aspect-ratio: 1.6; overflow: hidden; border-radius: 9px; background: var(--surface); }
+.prototype-overview-card .current-visual img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.prototype-overview-card .current-copy { padding-top: 15px; }
+.prototype-overview-card .resource-links { gap: 4px 23px; margin-top: 8px; }
+.prototype-overview-card .resource-links .text-link { margin-top: 0; padding-top: 6px; min-height: 44px; }
+.prototype-overview-note { margin-top: 24px; max-width: 90ch; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.bibliography-page .publication-intro > .publication-prototype-note { font-size: 14px; line-height: 1.7; margin-top: 12px; }
+.publication-prototype-note a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--rule); }
+@media (max-width: 900px) {
+  .prototype-overview-grid .current-research-card:first-child { grid-column: auto; display: flex; gap: 0; }
+  .prototype-overview-grid .current-research-card:first-child .current-copy { padding-top: 15px; }
+}
+@media (max-width: 600px) {
+  .communication-prototypes { padding-block: 28px 32px; }
+  .prototype-overview-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .prototype-overview-note { margin-top: 20px; }
+}
+
+.prototype-overview-card .prototype-contribution { display: grid; gap: 2px; margin-top: 13px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+.prototype-contribution strong { color: var(--ink); font-size: 14px; font-weight: 500; }

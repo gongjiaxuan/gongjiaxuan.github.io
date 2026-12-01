@@ -47,9 +47,10 @@
           <p class="cl-eyebrow">Aphasia and personal storytelling</p>
           <h1>PhraseTray</h1>
           <p class="cl-deck">Tell a personal story with photos and words.</p>
-          <p class="cl-intro">An interactive research prototype for arranging personal photos and words, shaping a story and deciding what to share.</p>
+          <p class="cl-intro">An interactive research prototype for adults with aphasia, exploring control over wording, story order and what a listener sees.</p>
           <div class="cl-actions">
             <a class="cl-btn" href="../prototypes/phrasetray/?example=booth">Try the prototype</a>
+            <a class="cl-btn cl-btn-secondary" href="#walkthrough">Watch walkthrough</a>
             <a class="cl-btn cl-btn-secondary" href="https://github.com/gongjiaxuan/phrasetray">Source on GitHub</a>
           </div>
         </div>
@@ -60,28 +61,61 @@
         </dl>
       </header>
 
-      <figure class="pt-hero-shot cl-shot">
-        <a href="../images/phrasetray/remember.webp" data-zoom data-caption="Remember workspace in the photo-booth example.">
-          <img src="../images/phrasetray/remember.webp" width="1440" height="1000" alt="The Remember workspace shows a photo strip and details the storyteller can bring into their story." fetchpriority="high">
-        </a>
-        <figcaption>The photo-booth example uses constructed story material. Open the prototype to follow it through Remember, Compose and Tell.</figcaption>
-      </figure>
+      <aside class="pt-entry-note" aria-label="About the interactive example">
+        <p><strong>Explore the interaction without an API key.</strong> The example uses constructed story material and preset suggestions. Live AI assistance is optional and uses the visitor's own OpenAI account.</p>
+      </aside>
+
+      <nav class="cl-contents" aria-label="On this page">
+        <a href="#walkthrough">Walkthrough</a>
+        <a href="#purpose">Design question</a>
+        <a href="#remember">Remember</a>
+        <a href="#compose">Compose</a>
+        <a href="#tell">Tell</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#research">Research in progress</a>
+      </nav>
+
+      <section class="pt-video cl-demo" id="walkthrough" aria-labelledby="walkthrough-title">
+        <div class="cl-demo-heading">
+          <h2 id="walkthrough-title">Follow a photo-booth story.</h2>
+          <p>Screen recording · Captioned · No audio</p>
+        </div>
+        <figure class="cl-video-figure">
+          <video controls playsinline preload="metadata" poster="../images/phrasetray/compose.webp" aria-label="PhraseTray walkthrough with a constructed photo-booth story">
+            <source src="../videos/phrasetray/walkthrough.mp4" type="video/mp4">
+            <track kind="captions" src="../videos/phrasetray/walkthrough.en.vtt" srclang="en" label="English" default>
+            <p><a href="../videos/phrasetray/walkthrough.mp4">Open the walkthrough video</a> or follow the <a href="https://github.com/gongjiaxuan/phrasetray/blob/main/docs/WALKTHROUGH.md">text walkthrough</a>.</p>
+          </video>
+          <figcaption>A recording of the working interface with constructed story material and preset suggestions. It demonstrates the interaction, not a participant session or live-model output. <a class="text-link" href="https://github.com/gongjiaxuan/phrasetray/blob/main/docs/WALKTHROUGH.md">Text walkthrough</a></figcaption>
+        </figure>
+      </section>
+
+
 
       <section class="cl-section" id="purpose" aria-labelledby="purpose-title">
-        <div class="cl-section-heading"><h2 id="purpose-title">Keep the storyteller's choices visible.</h2></div>
+        <div class="cl-section-heading">
+          <h2 id="purpose-title">Support wording without deciding the story.</h2>
+          <p class="cl-section-lede">How can a storytelling interface offer language-model assistance while keeping choices about meaning, sequence and disclosure with the storyteller?</p>
+        </div>
         <div class="pt-copy-columns cl-copy">
-          <p>PhraseTray explores how adults with aphasia might develop a personal account from a photo, a few words or a remembered detail. The storyteller chooses what each moment means, how moments fit together and when another person sees them.</p>
-          <p>The work began as Story Workspace, where a writer could review a suggested sentence before adding it to a story. PhraseTray develops that interaction into three connected workspaces for recalling details, arranging moments and telling them to someone else.</p>
+          <p>A personal account can begin with a photograph, a phrase or a detail whose significance is known only to its teller. Generating a fluent passage introduces choices about what belongs together, what to explain and what to leave unsaid. I designed PhraseTray to make these choices available as individual, revisable interactions.</p>
+          <p>The work develops an earlier Story Workspace, which let a writer review suggested sentences before adding them to a draft. PhraseTray extends that idea into three connected workspaces: selecting material, composing moments and revealing a story to a listener. Photos and feelings remain optional; the storyteller supplies their significance.</p>
         </div>
       </section>
 
       <section class="cl-section pt-stage" id="remember" aria-labelledby="remember-title">
         <div class="cl-section-heading">
           <h2 id="remember-title">Remember</h2>
-          <p class="cl-section-lede">Pick a detail to begin with. A close-up from the photograph can become a story moment, with words added when the storyteller wants them.</p>
+          <p class="cl-section-lede">Begin with the material the storyteller chooses.</p>
         </div>
+      <figure class="cl-shot">
+        <a href="../images/phrasetray/remember.webp" data-zoom data-caption="Remember workspace in the photo-booth example.">
+          <img src="../images/phrasetray/remember.webp" width="1440" height="1000" alt="The Remember workspace shows a photo strip and details the storyteller can bring into their story." fetchpriority="high">
+        </a>
+        <figcaption>A real prototype screen using a constructed photo-booth story. The storyteller can select a detail, add their own words and keep other material out of the telling.</figcaption>
+      </figure>
         <div class="pt-stage-copy cl-copy">
-          <p>Photo regions are chosen directly by the storyteller. The interface shows the detail alongside its place in the original image. A moment can contain a picture, a short phrase or both.</p>
+          <p>The storyteller can choose a close-up within a photo, use the whole image or add words alone. Each detail remains connected to its source picture. Optional photo-word suggestions are offered separately, so a visible object does not automatically become a claim about a person's memory, relationships or feelings.</p>
         </div>
         <a class="text-link" href="../prototypes/phrasetray/?example=booth">Open the photo-booth example</a>
       </section>
@@ -89,45 +123,58 @@
       <section class="cl-section pt-stage" id="compose" aria-labelledby="compose-title">
         <div class="cl-section-heading">
           <h2 id="compose-title">Compose</h2>
-          <p class="cl-section-lede">Arrange moments in a sequence and choose which ones to tell together.</p>
+          <p class="cl-section-lede">Keep editing a moment separate from deciding what it means.</p>
         </div>
         <figure class="cl-shot">
           <a href="../images/phrasetray/compose.webp" data-zoom data-caption="Compose workspace with editable story moments.">
             <img src="../images/phrasetray/compose.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="The Compose workspace holds the photo-booth story as separate moments that can be selected and arranged.">
           </a>
-          <figcaption>Each moment keeps its own text and picture as the storyteller arranges the account.</figcaption>
+          <figcaption>Individual moments retain their words and pictures. Ordering, wording and pairing are separate decisions.</figcaption>
         </figure>
         <div class="pt-stage-copy cl-copy">
-          <p>In the example, “Both laughing” and “Mum kept the third photo in the clear pocket of her wallet” can be told together. Pairing records that choice. The storyteller can leave explanations about the connection open, change the wording or undo the decision.</p>
+          <p>Moments can be edited, reordered, duplicated or removed. Wording suggestions are reviewed before use, and edits can be revisited. In the constructed example, “Both laughing” and “Mum kept the third photo in the clear pocket of her wallet” can be paired for telling. That choice does not establish a shared occasion or explain why the photograph mattered: those details can remain open. Pairing is reversible, and an optional AI prompt never applies the decision automatically.</p>
         </div>
       </section>
 
       <section class="cl-section pt-stage" id="tell" aria-labelledby="tell-title">
         <div class="cl-section-heading">
           <h2 id="tell-title">Tell</h2>
-          <p class="cl-section-lede">Choose what a listener sees and when the next part appears.</p>
+          <p class="cl-section-lede">Control the moment another person sees.</p>
         </div>
         <figure class="cl-shot">
           <a href="../images/phrasetray/tell.webp" data-zoom data-caption="Tell view in the photo-booth example.">
             <img src="../images/phrasetray/tell.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="The Tell view displays a selected story moment with controls to reveal the next part.">
           </a>
-          <figcaption>“Show next” gives the storyteller control over the next reveal.</figcaption>
+          <figcaption>The listener-facing view shows the selected moment. “Show next” advances only when the storyteller chooses.</figcaption>
         </figure>
         <div class="pt-stage-copy cl-copy">
-          <p>The listener first sees one moment. The wallet detail appears when the storyteller chooses to continue. Pictures and words can be revealed separately, and earlier moments remain available to revisit.</p>
+          <p>The teller can start with a picture, words or their own recording, then reveal another part when ready. Earlier moments remain available to revisit. This is a listener-facing view on the same device, allowing someone sitting alongside the teller to follow the account. The prototype does not provide remote sharing or synchronisation.</p>
         </div>
       </section>
 
       <section class="cl-section" id="implementation" aria-labelledby="implementation-title">
-        <div class="cl-section-heading"><h2 id="implementation-title">Design and implementation</h2></div>
+        <div class="cl-section-heading"><h2 id="implementation-title">From interaction choices to working code.</h2></div>
         <dl class="cl-contributions">
-          <div><dt>UI/UX design</dt><dd>I designed the three workspaces, photo-detail selection, editable moments, pairing and listener-facing reveal controls.</dd></div>
-          <div><dt>Prototype development</dt><dd>I implemented the browser interface in HTML, CSS and JavaScript, including story state, local saving and an OpenAI API client for optional wording assistance.</dd></div>
-          <div><dt>Trying the prototype</dt><dd>The example mode uses preset AI suggestions. For live AI assistance, the visitor can connect their own OpenAI API key. Requests then go directly to OpenAI using the visitor's account.</dd></div>
+          <div><dt>My contribution</dt><dd>I developed the research framing, designed the UI/UX and implemented the HTML, CSS and JavaScript interface: photo-detail selection, editable moments, reversible pairing and listener-view controls.</dd></div>
+          <div><dt>Optional AI assistance</dt><dd>The OpenAI client requests photo words, alternative phrasings and story wording. Structured responses are checked before display. Suggestions remain proposals for the storyteller to review; prompt instructions ask the model to preserve supplied facts and uncertainty.</dd></div>
+          <div><dt>Local and connected use</dt><dd>Saved stories use this browser's local storage. A live AI request sends the selected text or image to OpenAI using the visitor's account. The API key remains in the active tab and is excluded from saved stories.</dd></div>
+          <div><dt>Reproducible source</dt><dd>The public repository includes the static application, example material, a local-running guide and a walkthrough of the same interaction shown here.</dd></div>
         </dl>
-        <div class="cl-progress">
-          <h3>Research in progress</h3>
-          <p>The current release demonstrates the interaction with constructed examples. Evaluation with adults with aphasia and their communication partners is a planned next stage.</p>
+      </section>
+
+      <section class="cl-section" id="research" aria-labelledby="research-title">
+        <div class="cl-section-heading"><h2 id="research-title">What the current prototype makes possible to investigate.</h2></div>
+        <div class="pt-copy-columns cl-copy">
+          <p>The implemented interaction can be inspected with constructed examples. It has not yet been evaluated with adults with aphasia or their communication partners, so its usefulness and accessibility remain research questions.</p>
+          <p>A next study would examine how people select material, correct suggested wording and decide what to reveal. Observing these choices with storytellers and their chosen partners would inform changes to the interface and the role of AI assistance.</p>
+        </div>
+        <div class="pt-walkthrough">
+          <h3>Follow the example in three minutes</h3>
+          <ol>
+            <li>Open the photo-booth example without a key.</li>
+            <li>In Compose, pair “Both laughing” with the wallet detail.</li>
+            <li>Try telling the pair, use “Show next”, then save the story on this device.</li>
+          </ol>
         </div>
         <div class="cl-actions">
           <a class="cl-btn" href="../prototypes/phrasetray/?example=booth">Try PhraseTray</a>
