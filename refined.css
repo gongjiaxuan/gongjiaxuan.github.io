@@ -17,10 +17,10 @@ body.site-refined {
   --site-ink: #24282c;
   --site-body: #3f464d;
   --site-muted: #69727c;
-  --site-accent: #4c647b;
-  --site-accent-hover: #344a60;
+  --site-accent: #1772d0;
+  --site-accent-hover: #1053a8;
   --site-rule: #dce1e6;
-  --site-surface: #f5f7f9;
+  --site-surface: #f7f9fb;
   --ink: var(--site-ink);
   --muted: var(--site-muted);
   --rule: var(--site-rule);
@@ -48,11 +48,11 @@ body.site-refined {
 .site-refined .site-header nav a[aria-current] { color: var(--site-ink); }
 .site-refined .site-header nav a::after { background: var(--site-accent); }
 .site-refined .site-header nav a[aria-current] { text-decoration-color: var(--site-accent); }
-.site-refined :is(.text-link,.home-paths a,.skill-examples a,.publication-prototype-note a) { color: var(--site-body); }
+.site-refined :is(.text-link,.home-paths a,.skill-examples a,.publication-prototype-note a) { color: var(--site-accent); }
 .site-refined :is(.text-link,.home-paths a,.skill-examples a,.publication-prototype-note a):hover { color: var(--site-accent-hover); }
 .site-refined :is(.about-intro p a,.education-list a) { color: inherit; text-decoration-color: #b8c2cb; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .site-refined :is(.about-intro p a,.education-list a):hover { color: var(--site-accent-hover); text-decoration-color: currentColor; }
-.site-refined .home-profile .contact-link { color: var(--site-body); }
+.site-refined .home-profile .contact-link { color: var(--site-accent); }
 .site-refined .home-profile .contact-link::before { color: inherit; }
 .site-refined :is(.contact-link,.copy-email):focus-visible { background: var(--site-surface); }
 .site-refined .copy-email[data-copied],
@@ -62,7 +62,7 @@ body.site-refined {
 .site-refined.academic-home .home-role { color: var(--site-muted); font-size: 14px; font-weight: 500; }
 .site-refined.academic-home .home-lead { color: var(--site-body); font-size: 17px; line-height: 1.75; letter-spacing: 0; }
 .site-refined :is(.home-current,.home-portrait figcaption,.project-type,.selected-status,.cover-credit,.research-meta,.research-status) { color: var(--site-muted); }
-.site-refined.academic-home .home-portrait figcaption a { color: var(--site-body); }
+.site-refined.academic-home .home-portrait figcaption a { color: var(--site-accent); }
 .site-refined :is(.section-heading h2,.about-section > h2,.group-heading h2) { font-size: 25px; line-height: 1.3; font-weight: 550; }
 .site-refined .section-heading { margin-bottom: 25px; }
 .site-refined .selected-entry h3 { font-size: 21px; line-height: 1.3; font-weight: 550; letter-spacing: -.025em; }
@@ -118,3 +118,18 @@ body.site-refined {
   .site-refined.academic-home .home-profile h1 { font-size: 29px; }
   .site-refined .about-intro h1 { font-size: 28px; }
 }
+
+
+/* Bright-blue links and selective research emphasis across the portfolio. */
+.site-refined .sc-browser-bar { background: var(--site-surface); }
+.site-refined :is(.review-opening,.review-evidence) { background: var(--site-surface); }
+.site-refined :is(.about-intro p a,.education-list p a,.study-nav a,.review-nav a,.sc-nav a,.reading-guide nav a,.zisha-sections a,.figure-credit a,.sc-browser-bar a,.site-footer a) { color: var(--site-accent); }
+.site-refined :is(.about-intro p a,.education-list p a,.study-nav a,.review-nav a,.sc-nav a,.reading-guide nav a,.zisha-sections a,.figure-credit a,.sc-browser-bar a,.site-footer a):hover { color: var(--site-accent-hover); }
+.site-refined :is(.about-intro p a,.skill-examples a) { text-decoration-color: #adc9ed; }
+.site-refined :is(.about-intro,.home-lead) .research-focus { color: var(--site-accent); font-weight: 600; }
+.site-refined :is(.selected-entry h3 a,.publication h3 a,.education-list h3 a),
+.site-refined :is(.selected-entry h3 a,.publication h3 a,.education-list h3 a):hover { color: var(--site-ink); text-decoration-color: var(--site-accent); }
+.site-refined .project-link,
+.site-refined .project-link:hover { color: inherit; }
+.site-refined .case-pagination > a:last-child,
+.site-refined .case-pagination > a:last-child:hover { color: var(--site-ink); }
