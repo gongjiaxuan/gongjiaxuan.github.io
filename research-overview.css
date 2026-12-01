@@ -364,3 +364,40 @@
 .selected-research-list .selected-entry h3 { margin-top: 0; }
 .selected-research-list .selected-summary { max-width: 88ch; margin-top: 7px; }
 .selected-research-list .resource-links { margin-top: 0; padding-top: 6px; }
+
+/* Image-led homepage: research illustrations, working prototypes and design work. */
+.visual-home .home-profile { padding-bottom: 30px; }
+.visual-home .home-paths { margin-top: 16px; gap: 7px 23px; font-size: 14px; }
+.visual-home .home-selected { padding-block: 32px 40px; }
+.visual-home .section-heading { align-items: baseline; margin-bottom: 26px; }
+.visual-home .selected-entry-grid { align-items: start; }
+.visual-home .visual-research-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 26px; }
+.visual-home .visual-prototype-grid,
+.visual-home .visual-design-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 34px 32px; }
+.visual-home .selected-cover { border-radius: 9px; aspect-ratio: 1.6; background: var(--surface); }
+.visual-home .selected-cover img { object-position: center; }
+.visual-home .selected-cover-contain img { object-fit: contain; }
+.visual-home .visual-prototype-grid .selected-cover { aspect-ratio: 1.65; }
+.visual-home .visual-prototype-grid .selected-cover img { object-position: left top; }
+.visual-home .visual-design-grid .selected-cover { aspect-ratio: 1.6; }
+.visual-home .selected-entry figcaption { margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.visual-home .selected-entry h3 { margin-top: 15px; font-size: 22px; }
+.visual-home .visual-prototype-grid h3 { font-size: 24px; }
+.visual-home .selected-status { margin-top: 7px; font-size: 13px; }
+.visual-home .selected-summary { margin-top: 9px; font-size: 15px; line-height: 1.75; }
+.visual-home .selected-entry .resource-links { margin-top: 0; padding-top: 9px; gap: 4px 21px; }
+.visual-home .resource-links svg { width: 15px; height: 15px; flex: 0 0 auto; }
+@media (max-width: 900px) {
+  .visual-home .visual-research-grid { gap: 22px; }
+  .visual-home .selected-entry h3 { font-size: 21px; }
+  .visual-home .selected-summary { font-size: 14px; }
+}
+@media (max-width: 700px) {
+  .visual-home .visual-research-grid { grid-template-columns: minmax(0,1fr); gap: 30px; }
+  .visual-home .visual-prototype-grid,
+  .visual-home .visual-design-grid { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .visual-home .home-selected { padding-block: 27px 32px; }
+  .visual-home .selected-summary { font-size: 16px; }
+  .visual-home .selected-entry h3 { font-size: 23px; }
+  .visual-home .home-paths { margin-top: 14px; gap: 7px 20px; }
+}
