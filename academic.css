@@ -338,3 +338,19 @@ body.dialog-open { overflow: hidden; }
   .project-item,.publication,.case-section,.research-entry { break-inside: avoid; }
   .page-intro h1,.case-intro h1,.study-intro h1 { font-size: 32px; }
 }
+
+
+/* Shared navigation icons, matching the core portfolio pages. */
+.site-header nav a:not(.nav-cv) { display: inline-flex; align-items: center; gap: 6px; }
+.site-header nav a:not(.nav-cv)::before { content: ""; width: 15px; height: 15px; flex: 0 0 15px; background: currentColor; -webkit-mask: var(--nav-glyph) center / contain no-repeat; mask: var(--nav-glyph) center / contain no-repeat; }
+.site-header nav a[href$="#research"] { --nav-glyph: url(icons/flask-conical.svg); }
+.site-header nav a[href$="publications.html"] { --nav-glyph: url(icons/book-open.svg); }
+.site-header nav a[href$="work.html"] { --nav-glyph: url(icons/shapes.svg); }
+.site-header nav a[href$="about.html"] { --nav-glyph: url(icons/user-round.svg); }
+@media (max-width: 700px) {
+  .site-header nav a:not(.nav-cv) { gap: 4px; }
+  .site-header nav a:not(.nav-cv)::before { width: 12px; height: 12px; flex-basis: 12px; }
+}
+@media (max-width: 360px) {
+  .site-header nav a:not(.nav-cv)::before { display: none; }
+}

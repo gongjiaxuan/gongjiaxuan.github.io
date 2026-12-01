@@ -29,3 +29,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 The previous solid Simple Icons Google Scholar mark is no longer used. Google Scholar is a Google brand; the profile link does not imply endorsement or affiliation.
 
 The copy/check controls on the homepage use basic geometric shapes authored for this interface.
+
+
+## Navigation icons
+
+`flask-conical.svg`, `book-open.svg`, `shapes.svg` and `user-round.svg` are unmodified Lucide SVGs from tag `0.468.0`, distributed under the ISC license retained in `../lucide-LICENSE.txt`.
+
+Source: https://github.com/lucide-icons/lucide/tree/0.468.0/icons
