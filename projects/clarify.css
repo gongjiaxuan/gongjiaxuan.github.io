@@ -168,3 +168,23 @@
 @media (prefers-reduced-motion: reduce) {
   .clarify-case *, .clarify-case *::before, .clarify-case *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Compact project pages: overview, demonstration and selected interface evidence. */
+.cl-project-page .cl-hero { display: block; max-width: 880px; padding: 32px 0 34px; }
+.cl-project-page .cl-hero h1 { font-size: clamp(38px, 5vw, 52px); letter-spacing: -.035em; margin-bottom: 16px; }
+.cl-project-page .cl-intro { max-width: 72ch; margin-top: 0; font-size: 17px; line-height: 1.75; }
+.cl-project-meta { margin-top: 18px; color: var(--cl-secondary); font-size: 14px; line-height: 1.7; }
+.cl-project-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; }
+.cl-project-links .text-link { min-height: 40px; font-size: 14px; }
+.cl-project-page .cl-section { padding: 34px 0 40px; }
+.cl-project-page .cl-section h2 { font-size: 25px; letter-spacing: -.02em; margin-bottom: 20px; }
+.cl-project-copy { max-width: 76ch; font-size: 16px; line-height: 1.8; color: var(--cl-secondary); margin-top: 22px; }
+.cl-project-copy + .cl-project-copy { margin-top: 14px; }
+.cl-project-page .cl-sharing-pair { margin-top: 24px; }
+.cl-project-notes { margin: 0; padding: 24px 0 32px; border-top: 1px solid var(--cl-border); color: var(--cl-secondary); font-size: 14px; line-height: 1.75; }
+.cl-project-notes > p { margin: 0 0 8px; }
+@media (max-width: 720px) {
+  .cl-project-page .cl-hero { padding-block: 26px 28px; }
+  .cl-project-page .cl-section { padding-block: 28px 32px; }
+  .cl-project-page .cl-hero h1 { font-size: 40px; }
+}

@@ -338,3 +338,29 @@
 
 .prototype-overview-card .prototype-contribution { display: grid; gap: 2px; margin-top: 13px; font-size: 13px; line-height: 1.65; color: var(--muted); }
 .prototype-contribution strong { color: var(--ink); font-size: 14px; font-weight: 500; }
+
+
+/* Selected work: concise academic index. */
+.academic-home .home-current { display: block; margin-top: 18px; padding: 0; border: 0; background: none; font-size: 14px; color: var(--muted); }
+.home-selected { border-top: 1px solid var(--rule); padding-block: 30px 38px; }
+.home-selected .section-heading { align-items: baseline; margin-bottom: 24px; }
+.selected-entry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.selected-entry { min-width: 0; display: flex; flex-direction: column; }
+.selected-entry figure { margin: 0; }
+.selected-cover { display: block; aspect-ratio: 1.6; overflow: hidden; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+.selected-cover img { width: 100%; height: 100%; object-fit: cover; }
+.selected-cover-contain img { object-fit: contain; }
+.selected-entry figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.selected-entry h3 { margin-top: 16px; font-size: 21px; font-weight: 600; line-height: 1.35; letter-spacing: -.025em; }
+.selected-status { margin-top: 7px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.selected-summary { margin-top: 10px; font-size: 15px; line-height: 1.7; color: var(--muted); }
+.selected-entry .resource-links { margin-top: auto; padding-top: 10px; gap: 4px 20px; }
+.selected-entry .resource-links .text-link { font-size: 14px; }
+@media (max-width: 900px) { .selected-entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; } }
+@media (max-width: 600px) { .selected-entry-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; } .home-selected { padding-block: 26px 30px; } .selected-entry h3 { font-size: 22px; } .selected-summary { font-size: 16px; } }
+
+.selected-research-list .selected-entry { padding-block: 20px; border-top: 1px solid var(--rule); }
+.selected-research-list .selected-entry:first-child { padding-top: 0; border-top: 0; }
+.selected-research-list .selected-entry h3 { margin-top: 0; }
+.selected-research-list .selected-summary { max-width: 88ch; margin-top: 7px; }
+.selected-research-list .resource-links { margin-top: 0; padding-top: 6px; }

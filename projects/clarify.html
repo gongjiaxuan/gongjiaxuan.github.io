@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light" />
-  <meta name="description" content="Clarify is an interactive communication prototype for autistic adults and their chosen communication partners. Explore goal-first wording support, private revision and deliberate sharing." />
+  <meta name="description" content="A communication prototype for autistic adults and their chosen partners. Compare wording suggestions and edit a message before sending it." />
   <title>Clarify | AI Wording Support for Everyday Conversations | Jiaxuan Gong</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://gongjiaxuan.github.io/projects/clarify.html" />
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="A real screenshot of the Clarify desktop prototype with a conversation and private wording assistant" />
   <meta name="twitter:card" content="summary_large_image" />
 </head>
-<body class="clarify-case" id="top">
+<body class="clarify-case cl-project-page" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-shell">
     <header class="site-header">
@@ -40,43 +40,33 @@
 
     <main id="main" tabindex="-1">
       <div class="cl-breadcrumb">
-        <a class="text-link" href="../work.html">Back to projects</a><span aria-hidden="true">/</span><span>Clarify</span>
+        <a class="text-link" href="../work.html">Projects</a><span aria-hidden="true">/</span><span>Clarify</span>
       </div>
-
       <header class="cl-hero">
-        <div class="cl-hero-copy">
-          <p class="cl-eyebrow">Human–AI interaction · 2026</p>
-          <h1>Clarify</h1>
-          <p class="cl-deck">AI wording support for everyday conversations.</p>
-          <p class="cl-intro">An interactive prototype for autistic adults and communication partners they choose. State what you want to express, explore wording options, and edit the message before sharing.</p>
-          <p class="cl-status">Working research prototype · Intended-user evaluation pending</p>
-          <div class="cl-actions">
-            <a class="cl-btn" href="#demo">Watch the walkthrough <span aria-hidden="true">↓</span></a>
-            <a class="cl-btn cl-btn-secondary" href="../prototypes/clarify/">Try the browser example</a>
-            <a class="cl-btn cl-btn-secondary" href="https://github.com/gongjiaxuan/gongjiaxuan.github.io/releases/tag/clarify-v1.0.0">Windows build <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://github.com/gongjiaxuan/clarify">Source on GitHub</a>
-          </div>
+        <h1>Clarify</h1>
+        <p class="cl-intro">A communication prototype for autistic adults and communication partners they choose. Write what you want to say, compare possible phrasings and edit a message before sending it.</p>
+        <p class="cl-project-meta">2026 · Interaction design and development · Electron, React, TypeScript</p>
+        <div class="cl-project-links">
+          <a class="text-link" href="../prototypes/clarify/">Try the browser example</a>
+          <a class="text-link" href="#demo">Video</a>
+          <a class="text-link" href="https://github.com/gongjiaxuan/clarify">Code</a>
+          <a class="text-link" href="https://github.com/gongjiaxuan/gongjiaxuan.github.io/releases/tag/clarify-v1.0.0">Windows demo</a>
         </div>
-        <dl class="cl-brief" aria-label="Project at a glance">
-          <div><dt>My role</dt><dd>Research framing, interaction design and prototype development</dd></div>
-          <div><dt>Built with</dt><dd>Electron · React · TypeScript<br> Optional model API · Local Whisper</dd></div>
-          <div><dt>Format</dt><dd>Desktop research prototype</dd></div>
-        </dl>
       </header>
 
       <section class="cl-demo" id="demo" aria-labelledby="demo-title">
         <div class="cl-demo-heading">
-          <h2 id="demo-title">See the interaction</h2>
-          <p>73-second walkthrough</p>
+          <h2 id="demo-title">Walkthrough</h2>
+          <p>73 seconds · English captions</p>
         </div>
         <figure class="cl-video-figure">
           <video id="clarify-video" controls playsinline preload="metadata" width="1440" height="900"
             poster="../images/clarify/walkthrough-poster.jpg" aria-label="Clarify interaction walkthrough" aria-describedby="demo-caption">
             <source src="../videos/clarify-walkthrough.mp4" type="video/mp4" />
             <track kind="captions" src="../videos/clarify-walkthrough.en.vtt" srclang="en" label="English descriptions" default />
-            <p><a href="../videos/clarify-walkthrough.mp4">Open the walkthrough video</a> or read the walkthrough below.</p>
+            <p><a href="../videos/clarify-walkthrough.mp4">Open the video</a> or read the walkthrough below.</p>
           </video>
-          <figcaption id="demo-caption">Recorded in the working prototype with an example conversation and an AI-simulated partner.</figcaption>
+          <figcaption id="demo-caption">Recorded in the desktop prototype with a fictional conversation and an AI-simulated partner.</figcaption>
         </figure>
         <div class="cl-chapters" role="group" aria-label="Jump to a video chapter">
           <button type="button" data-time="0" aria-pressed="false"><span>0:00</span>Context &amp; preferences</button>
@@ -86,145 +76,44 @@
         </div>
         <p class="sr-only" id="video-status" role="status" aria-live="polite"></p>
         <details class="cl-details">
-          <summary>Read the walkthrough</summary>
+          <summary>Text walkthrough</summary>
           <div class="cl-transcript">
-            <p>A reply, “Maybe a bit later,” leaves the meeting time open. The writer opens their communication preferences, then selects the reply for help with wording.</p>
-            <p>In “Find the words,” they choose the conversation context and state a goal: agree on a specific time and a quiet meeting place. The model returns wording options.</p>
-            <p>Choosing “Use this” fills the private draft. The writer revises the sentence, proposes 4 pm and sends it. The simulated partner replies, and the writer continues the conversation by asking for an exact address.</p>
+            <p>“Maybe a bit later” leaves the meeting time open. The writer selects that reply and opens “Find the words.” They choose the conversation context and state a goal: agree on a specific time and a quiet place.</p>
+            <p>The model returns wording options. The writer revises a suggestion, proposes 4 pm and sends the message. The simulated partner replies, and the conversation continues with a request for the exact address.</p>
           </div>
         </details>
       </section>
 
-      <nav class="cl-contents" aria-label="On this page">
-        <a href="#problem">Purpose</a>
-        <a href="#mechanism">Interaction</a>
-        <a href="#implementation">Implementation</a>
-        <a href="#contribution">My contribution</a>
-        <a href="#research">Research direction</a>
-      </nav>
-
-      <section class="cl-section cl-purpose" id="problem" aria-labelledby="problem-title">
-        <div class="cl-section-heading">
-          <h2 id="problem-title">Help with the next thing to say.</h2>
-        </div>
-        <div class="cl-problem-layout">
-          <div class="cl-copy">
-            <p>A vague reply can leave a practical question unresolved. Someone may know they need a specific time, a quieter place or a clearer next step, while finding it difficult to phrase the request.</p>
-            <p>Clarify explores a design question: how can wording assistance support a person's communication goal while leaving interpretation, revision and disclosure in their hands? The interaction begins with the person's own purpose. The prototype offers possible wording for the person to accept, change or leave unused.</p>
-          </div>
-          <aside class="cl-scenario" aria-label="Example conversation">
-            <div class="cl-message"><span>Lin</span><p>Maybe a bit later.</p></div>
-            <div class="cl-scenario-intent"><span>What I want to express</span><p>I want to agree on a specific time and meet somewhere quiet.</p></div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="cl-section" id="mechanism" aria-labelledby="mechanism-title">
-        <div class="cl-section-heading">
-          <h2 id="mechanism-title">From intention to a message.</h2>
-          <p class="cl-section-lede">A small writing space sits beside the conversation, keeping the original exchange in view.</p>
-        </div>
-        <div class="cl-interaction-layout">
-          <figure class="cl-shot cl-assistant-shot">
-            <a href="../images/clarify/live-ai.png" data-zoom data-caption="The Find the words panel: selected context, an editable goal and generated wording options.">
-              <img src="../images/clarify/live-ai.png" width="400" height="895" loading="lazy" decoding="async" alt="Clarify's Find the words panel shows context controls, an editable communication goal, selected preferences and wording options with Use this buttons." />
+      <section class="cl-section" id="draft-and-conversation" aria-labelledby="draft-title">
+        <h2 id="draft-title">Draft and conversation</h2>
+        <p class="cl-project-copy">The writer's goal and wording options sit beside the original exchange. Choosing “Use this” puts a suggestion into the editable composer. Only “Send” adds the final text to the conversation shown in the partner window.</p>
+        <div class="cl-sharing-pair">
+          <figure class="cl-shot">
+            <a href="../images/clarify/desktop.png" data-zoom data-caption="Writer view with the conversation and Find the words panel.">
+              <img src="../images/clarify/desktop.png" width="1440" height="950" loading="lazy" decoding="async" alt="Writer view with the conversation, a stated goal, wording options and a message composer." />
             </a>
-            <figcaption>The “Find the words” panel.</figcaption>
+            <figcaption>Writer view, with the “Find the words” panel open.</figcaption>
           </figure>
-          <ol class="cl-flow">
-            <li><span class="cl-flow-number">1</span><div><h3>Choose the context</h3><p>Select a message, inspect the conversation context and choose which saved preferences to include.</p></div></li>
-            <li><span class="cl-flow-number">2</span><div><h3>State your goal</h3><p>Write what you want to express. A clearer time, a different place or a boundary can become the starting point.</p></div></li>
-            <li><span class="cl-flow-number">3</span><div><h3>Explore wording</h3><p>Request alternatives from the model. Choose one, try another or continue with your own words.</p></div></li>
-            <li><span class="cl-flow-number">4</span><div><h3>Edit, then share</h3><p>“Use this” places a suggestion in the private composer. Revise it there and press <strong>Send</strong> when ready.</p></div></li>
-          </ol>
-        </div>
-        <div class="cl-sharing-evidence">
-          <h3>A suggestion becomes a message through a separate action.</h3>
-          <p>“Use this” fills the writer's private composer. The partner-facing view receives the final wording only after the writer presses <strong>Send</strong>.</p>
-          <div class="cl-sharing-pair">
-            <figure class="cl-shot">
-              <a href="../images/clarify/desktop.png" data-zoom data-caption="Writer view: a goal and suggested wording remain beside the conversation. Selecting a suggestion fills the editable private draft.">
-                <img src="../images/clarify/desktop.png" width="1440" height="950" loading="lazy" decoding="async" alt="Writer view with the conversation on the left and a goal-first wording panel on the right; the composer is still empty." />
-              </a>
-              <figcaption><strong>Writer view.</strong> The goal and wording options remain in the private workspace.</figcaption>
-            </figure>
-            <figure class="cl-shot">
-              <a href="../images/clarify/partner.png" data-zoom data-caption="Partner-facing view after an explicit send: only the shared messages appear. This screenshot is from a later moment in the same fictional walkthrough.">
-                <img src="../images/clarify/partner.png" width="660" height="780" loading="lazy" decoding="async" alt="Partner-facing view showing sent messages and a labelled simulated reply, without the writer's goal or wording suggestions." />
-              </a>
-              <figcaption><strong>Partner-facing view.</strong> A later moment in the fictional walkthrough shows the sent message and a labelled simulated reply.</figcaption>
-            </figure>
-          </div>
+          <figure class="cl-shot">
+            <a href="../images/clarify/partner.png" data-zoom data-caption="Partner view at a later point in the fictional walkthrough.">
+              <img src="../images/clarify/partner.png" width="660" height="780" loading="lazy" decoding="async" alt="Partner view showing sent messages and a labelled simulated reply." />
+            </a>
+            <figcaption>The partner window, later in the same example.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section class="cl-section" id="implementation" aria-labelledby="implementation-title">
-        <div class="cl-section-heading">
-          <h2 id="implementation-title">A working model-to-message flow.</h2>
-          <p class="cl-section-lede">The Electron/React prototype separates the writer's workspace from the shared conversation. Users can connect their own compatible model service, such as DeepSeek, for live wording suggestions.</p>
+      <section class="cl-section" id="try-clarify" aria-labelledby="try-title">
+        <h2 id="try-title">Try Clarify</h2>
+        <p class="cl-project-copy">The browser example uses prepared wording and can be tried without an API key. Both sides of the conversation run in separate windows on the same computer.</p>
+        <p class="cl-project-copy">For live wording requests, run the desktop prototype with your own compatible model service, such as DeepSeek. Optional speech input uses local Whisper. The existing Windows demo and current source checkout are maintained separately.</p>
+        <div class="cl-project-links">
+          <a class="text-link" href="https://github.com/gongjiaxuan/clarify/blob/main/docs/try-clarify.md">Setup guide</a>
+          <a class="text-link" href="https://github.com/gongjiaxuan/clarify/blob/main/docs/architecture.md">Technical notes</a>
         </div>
-        <div class="cl-state-model" aria-label="Message state transition">
-          <div class="cl-state-card"><h3>Private authoring</h3><p>Goal, selected context, preferences, wording options and editable draft</p></div>
-          <div class="cl-state-arrow"><span>Send</span><strong aria-hidden="true">→</strong></div>
-          <div class="cl-state-card"><h3>Shared conversation</h3><p>Final message and partner response</p></div>
-        </div>
-        <div class="cl-tech-grid">
-          <article><h3>Choose what informs a suggestion</h3><p>A request uses the stated goal, selected message and optional conversation context. Only approved preferences selected for that request are included.</p></article>
-          <article><h3>Review before sending</h3><p>Generating and selecting a suggestion update the author's workspace. An explicit send event publishes the final text to a separate local partner-facing window.</p></article>
-          <article><h3>Multiple ways to compose</h3><p>Direct typing, reusable phrases and optional local Whisper dictation feed the same editable composer.</p></article>
-          <article><h3>Explore both sides</h3><p>The writer and partner views run on one computer. The desktop demonstration can use a labelled AI-simulated partner; a person can also type in the partner window outside simulation mode.</p></article>
-        </div>
-        <div class="cl-version-guide">
-          <h3>Choose how to explore</h3>
-          <div class="cl-table-wrap">
-            <table class="cl-capabilities">
-              <caption class="sr-only">Capabilities of the browser example and Windows prototype</caption>
-              <thead><tr><th scope="col">Interaction</th><th scope="col">Browser example</th><th scope="col">Windows prototype</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Wording options</th><td>Prepared local examples; no API key</td><td>Live requests with your configured model API</td></tr>
-                <tr><th scope="row">Private revision &amp; sharing</th><td>Editable drafts and a same-browser partner window</td><td>Editable drafts and a same-computer partner window</td></tr>
-                <tr><th scope="row">Personalisation &amp; speech</th><td>Saved profiles and dictation are not included</td><td>Saved preferences and optional local Whisper dictation</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>Live suggestions send the selected request content to the configured provider. The partner-facing window shows only messages the writer sends. <a class="text-link" href="https://github.com/gongjiaxuan/clarify/blob/main/docs/architecture.md">Read the data flow and implementation notes</a>.</p>
-        </div>
-        <details class="cl-details cl-setup">
-          <summary>Build and API setup</summary>
-          <div class="cl-transcript">
-            <p>The portable build runs on 64-bit Windows. Configure an OpenAI-compatible service for live suggestions; optional speech input uses a separate local Whisper model.</p>
-            <p>The <a href="https://github.com/gongjiaxuan/clarify#run-from-source">repository setup guide</a> covers model configuration, the browser example and local speech models. A separate <a href="https://github.com/gongjiaxuan/clarify/blob/main/docs/try-clarify.md">walkthrough checklist</a> explains what to inspect in the interaction. The existing Windows demonstration build is packaged separately from the current source checkout.</p>
-          </div>
-        </details>
       </section>
 
-      <section class="cl-section" id="contribution" aria-labelledby="contribution-title">
-        <div class="cl-section-heading">
-          <h2 id="contribution-title">My contribution</h2>
-          <p class="cl-section-lede">I led the research framing, designed the interaction and iteratively built the desktop prototype, using AI-assisted engineering.</p>
-        </div>
-        <dl class="cl-contributions">
-          <div><dt>Interaction design</dt><dd>Defined the goal-first writing flow, context and preference controls, alternative wording, private revision and explicit sharing.</dd></div>
-          <div><dt>Prototype development</dt><dd>Built the Electron/React interface, integrated model requests and responses, and connected the writer and partner-facing states.</dd></div>
-          <div><dt>Implementation boundaries</dt><dd>Separated private drafts from shared messages, added user-selected context and preferences, and implemented cancellation, pause and optional local speech input.</dd></div>
-        </dl>
-        <div class="cl-progress" id="boundaries">
-          <h3>Research in progress</h3>
-          <p>Current work focuses on the interaction design, implementation and fictional demonstration. Co-design and evaluation with intended users are the next stage, starting with the questions below.</p>
-        </div>
-      </section>
-      <section class="cl-section cl-research" id="research" aria-labelledby="research-title">
-        <div class="cl-section-heading">
-          <h2 id="research-title">What I want to learn next.</h2>
-          <p class="cl-section-lede">The prototype makes these questions concrete for future work with autistic adults and communication partners they choose.</p>
-        </div>
-        <ol class="cl-research-questions">
-          <li><h3>When is wording assistance worth the effort?</h3><p>Identify everyday situations where people want help expressing a goal, alongside occasions when typing, a reusable phrase or taking a pause works better.</p></li>
-          <li><h3>Does a suggestion preserve the person's intention?</h3><p>Examine what people accept, edit or reject, including unwanted changes to a request, a refusal or the amount of personal information disclosed.</p></li>
-          <li><h3>How much context should the model receive?</h3><p>Study how people choose conversation context and saved preferences, and how those choices affect the relevance of suggestions and the work of reviewing them.</p></li>
-        </ol>
-        <p class="cl-research-note">These are planned research directions. <a class="text-link" href="https://github.com/gongjiaxuan/clarify/blob/main/docs/research-status.md">Research status and next questions</a></p>
-      </section>
+      <p class="cl-project-notes">Research prototype; co-design and evaluation with intended users have not yet been carried out.</p>
     </main>
 
     <footer class="site-footer">
